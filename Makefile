@@ -3,20 +3,22 @@ NAME = miniRT
 OBJ_DIR = obj
 
 LIBFT_DIR = lib/libft
-GC_DIR = lib/gc
 MLX_DIR = lib/mlx
+GC_DIR = lib/garbage_collector
 
 MLX_CDN_URL = https://cdn.intra.42.fr/document/document/46469/minilibx-linux.tgz
 MLX_LIB = $(MLX_DIR)/libmlx.a
 MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lz
+
 LIBFT_LIB = $(LIBFT_DIR)/libft.a
 LIBFT_FLAGS = -L$(LIBFT_DIR) -lft
-GC_DIR = lib/garbage_collector
+
 GC_LIB = $(GC_DIR)/garbage_collecter.a
+GC_FLAGS = -L$(GC_DIR) -lgarbage_collecter
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/gc -I./lib/mlx \
+INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./lib/mlx \
                 -I./lexer -I./parser -I./math -I./engine -I./render
 CFLAGS += $(INCLUDE_FLAGS)
 
