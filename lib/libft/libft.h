@@ -6,24 +6,33 @@
 /*   By: akivam <akivam@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 20:05:53 by akivam            #+#    #+#             */
-/*   Updated: 2025/10/13 18:04:21 by akivam           ###   ########.fr       */
+/*   Updated: 2026/06/05 23:09:29 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
+# define HEX_B "0123456789ABCDEF"
+# define HEX_L "0123456789abcdef"
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+# ifndef MAX_FD
+#  define MAX_FD 4096
+# endif
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 10
-# endif
-
-# define HEX_B "0123456789ABCDEF"
-# define HEX_L "0123456789abcdef"
-
+typedef struct s_gnl
+{
+	char	*buffer;
+	size_t	len;
+}	t_gnl;
 typedef struct s_split_data
 {
 	char			**res;
@@ -99,7 +108,10 @@ void				ft_err_putstr(char *s, int *len);
 void				ft_err_print_pointer_address(void *ptr, int *len);
 void				ft_err_puthex(unsigned int number, int *len, char *base);
 
-char				*get_next_line(int fd);
-char				*gnl_ft_strjoin(char *stash, const char *buffer);
+char	*ft_strndup(const char *str, size_t len);
+void	*ft_memmem(void *haystack, size_t haystack_len, void *needle,
+			size_t needle_len);
+int		stash_append(t_gnl *stash, char *buffer, size_t n);
+char	*get_next_line(int fd);
 
 #endif
