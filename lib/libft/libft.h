@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 20:05:53 by akivam            #+#    #+#             */
-/*   Updated: 2025/10/13 18:04:21 by akivam           ###   ########.fr       */
+/*   Updated: 2026/06/05 21:58:24 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 10
+# endif
+
+# ifndef MAX_FD
+#  define MAX_FD 4096
 # endif
 
 # define HEX_B "0123456789ABCDEF"
@@ -38,6 +42,12 @@ typedef struct s_list
 	void			*content;
 	struct s_list	*next;
 }					t_list;
+
+typedef struct s_gnl
+{
+	char	*buffer;
+	size_t	len;
+}	t_gnl;
 
 int					ft_isalpha(int c);
 int					ft_isdigit(int c);
@@ -99,7 +109,10 @@ void				ft_err_putstr(char *s, int *len);
 void				ft_err_print_pointer_address(void *ptr, int *len);
 void				ft_err_puthex(unsigned int number, int *len, char *base);
 
-char				*get_next_line(int fd);
-char				*gnl_ft_strjoin(char *stash, const char *buffer);
+char	*ft_strndup(const char *str, size_t len);
+void	*ft_memmem(void *haystack, size_t haystack_len, void *needle,
+			size_t needle_len);
+int		stash_append(t_gnl *stash, char *buffer, size_t n);
+char	*get_next_line(int fd);
 
 #endif
