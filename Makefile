@@ -31,11 +31,9 @@ PARSER_SRCS		=	parser.c \
 					parse_scene.c \
 					parse_objects.c \
 					parse_utils.c
-MATH_SRCS		=	vec3.c \
-					vec3_utils.c \
-					matrix.c \
-					matrix2.c \
-					ray.c
+MATH_SRCS		=	vec_ops_1.c \
+        			vec_ops2.c \
+            		ray.c
 ENGINE_SRCS		=	engine.c \
 					intersect.c \
 					lighting.c \
