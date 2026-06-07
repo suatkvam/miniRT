@@ -6,19 +6,19 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/02 15:03:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/06/07 22:05:54 by akivam           ###   ########.fr       */
+/*   Updated: 2026/06/07 22:33:09 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TYPES_H
 # define TYPES_H
 
-# ifndef  MAX_OBJECTS
-#  define  MAX_OBJECTS 64
+# ifndef MAX_OBJECTS
+#  define MAX_OBJECTS 64
 # endif
 
-#ifndef MAX_LIGHTS
-#define MAX_LIGHTS 16
+# ifndef MAX_LIGHTS
+#  define MAX_LIGHTS 16
 # endif
 
 /*shared data types for miniRT- used bby both parser and engine*/
@@ -123,7 +123,7 @@ typedef struct s_scene
 	t_camera	camera;
 	t_light		light[MAX_LIGHTS];
 	int			light_count;
-	t_object	objects[ MAX_OBJECTS];
+	t_object	objects[MAX_OBJECTS];
 	int			obj_count;
 }	t_scene;
 

@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/12 18:59:14 by akivam            #+#    #+#             */
-/*   Updated: 2026/06/07 22:11:58 by akivam           ###   ########.fr       */
+/*   Updated: 2026/06/07 22:33:30 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ typedef struct s_3D_vec
 	float	z;
 }			t_3D_vec;
 
-
 t_3D_vec	vec3_add(t_3D_vec a, t_3D_vec b);
 t_3D_vec	vec3_sub(t_3D_vec a, t_3D_vec b);
 t_3D_vec	vec3_mul(t_3D_vec v, float scalar);
@@ -36,6 +35,5 @@ float		vec3_dot(t_3D_vec a, t_3D_vec b);
 float		vec3_length(t_3D_vec v);
 t_3D_vec	vec3_normalize(t_3D_vec v);
 t_3D_vec	vec3_negate(t_3D_vec v);
-
 
 #endif
