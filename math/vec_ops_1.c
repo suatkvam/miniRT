@@ -42,6 +42,16 @@ t_3D_vec	vec3_mul(t_3D_vec v, float scalar)
 	return (result);
 }
 
+t_3D_vec	vec3_div(t_3D_vec v, float scalar)
+{
+	t_3D_vec	result;
+
+	result.x = v.x / scalar;
+	result.y = v.y / scalar;
+	result.z = v.z / scalar;
+	return (result);
+}
+
 float	vec3_dot(t_3D_vec a, t_3D_vec b)
 {
 	return (a.x * b.x + a.y * b.y + a.z * b.z);

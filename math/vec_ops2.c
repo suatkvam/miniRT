@@ -35,3 +35,13 @@ t_3D_vec	vec3_normalize(t_3D_vec v)
 	result.z = v.z / length;
 	return (result);
 }
+
+t_3D_vec	vec3_negate(t_3D_vec v)
+{
+	t_3D_vec	result;
+
+	result.x = -v.x;
+	result.y = -v.y;
+	result.z = -v.z;
+	return (result);
+}
