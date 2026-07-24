@@ -25,6 +25,13 @@
 # define GC_POOL_SIZE 1048576
 # define GC_SMALL_ALLOC_THRESHOLD 256
 
+/* Auto-collection defaults */
+# define GC_COLLECT_THRESHOLD 10485760
+# define GC_COLLECT_INTERVAL 1000
+
+/* External tracking configuration */
+# define GC_TRACK_DEFAULT_SIZE 256
+
 # include "../garbage_collector.h"
 
 /*allocation metadata*/
@@ -109,38 +116,30 @@ void			gc_meta_add_global(t_gc_context *contex,
 					t_gc_allocation *meta_data);
 void			gc_meta_add_scope(t_gc_context *contex,
 					t_gc_allocation *meta_data);
+int				gc_meta_register(t_gc_context *contex, void *ptr,
+					t_gc_allocation *meta_data);
 void			gc_update_and_collecte(t_gc_context *contex,
 					size_t size);
 
 /* internal helper funcitons*/
-t_gc_allocation	*gc_alloc_crate(void *ptr, size_t size, size_t level);
 t_gc_allocation	*gc_find_allocation(t_gc_context *contex, void *ptr);
-void			gc_alloc_destroy(t_gc_allocation *allo);
-void			gc_free(t_gc_context *contex, void *ptr);
-void			gc_alloc_add_to_list(t_gc_context *contex,
-					t_gc_allocation *allo);
 void			gc_alloc_remove_from_list(t_gc_context *contex,
 					t_gc_allocation *alloc);
-void			gc_alloc_add_to_scope(t_gc_scope *scope,
+void			gc_alloc_remove_from_scopes(t_gc_context *contex,
+					t_gc_allocation *alloc);
+void			gc_alloc_detach(t_gc_context *contex,
 					t_gc_allocation *alloc);
 
-t_gc_scope		*gc_scope_create(size_t level);
 void			gc_mark(t_gc_context *contex);
 void			gc_sweep(t_gc_context *contex);
 int				gc_scope_push(t_gc_context *contex);
-void			gc_scope_destroy(t_gc_scope *scope);
-void			gc_mark_pahese(t_gc_context *contex);
-size_t			gc_sweep_phase(t_gc_context *contex);
 
 /* gc_track_utils helper functions */
-size_t			gc_estimate_size(void *ptr);
-t_gc_allocation	*gc_create_meta(void *ptr, size_t size, size_t level);
 void			gc_update_stats(t_gc_context *contex, size_t size);
-void			gc_add_to_global(t_gc_context *contex, t_gc_allocation *meta);
 
 /* Hash functions */
 size_t			gc_hash_ptr(void *ptr);
-void			gc_hash_add(t_gc_context *contex, void *ptr,
+int				gc_hash_add(t_gc_context *contex, void *ptr,
 					t_gc_allocation *alloc);
 t_gc_allocation	*gc_hash_find(t_gc_context *contex, void *ptr);
 void			gc_hash_remove(t_gc_context *contex, void *ptr);

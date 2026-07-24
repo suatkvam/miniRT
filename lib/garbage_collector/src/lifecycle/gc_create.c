@@ -9,7 +9,7 @@
 /*                                                +#+#+#+#+#+  
 	+#+           */
 /*   Created: 2025/11/28 20:01:35 by akivam            #+#    #+#             */
-/*   Updated: 2025/11/28 20:01:35 by akivam           ###   ########.fr       */
+/*   Updated: 2025/11/28 20:01:35 by akivam           ###   ########.tr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ static void	gc_set_defaults(t_gc_context *contex)
 {
 	contex->mode = GC_MODE_HYBRID;
 	contex->debug_mode = GC_FALSE;
-	contex->auto_collect = GC_FALSE;
-	contex->collect_threshold = 10485760;
-	contex->collect_interval = 1000;
+	contex->auto_collect = GC_TRUE;
+	contex->collect_threshold = GC_COLLECT_THRESHOLD;
+	contex->collect_interval = GC_COLLECT_INTERVAL;
 	contex->last_collect_count = 0;
 }
 

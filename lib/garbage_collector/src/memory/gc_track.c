@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 22:02:15 by akivam            #+#    #+#             */
-/*   Updated: 2026/01/04 21:16:13 by akivam           ###   ########.fr       */
+/*   Updated: 2025/12/08 22:30:20 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,12 @@
 #include <stdlib.h>
 
 /*
- * Add metadata to current scope's singly-linked list
- */
-static void	gc_add_to_scope(t_gc_context *contex, t_gc_allocation *meta)
-{
-	t_gc_scope	*scope;
-
-	scope = contex->current_scope;
-	if (!scope)
-		return ;
-	meta->scope_next = NULL;
-	if (scope->last)
-		scope->last->scope_next = meta;
-	else
-		scope->first = meta;
-	scope->last = meta;
-	scope->allocation_count++;
-}
-
-/*
  * gc_track - Register externally allocated memory with GC
  *
  * contex: garbage collector context
  * ptr: pointer from external function (getcwd, strdup, readline, etc.)
+ * works with any data (binary too), so the real size is unknown:
+ * stats use GC_TRACK_DEFAULT_SIZE, use gc_track_sized for exact stats
  *
  * Returns: same pointer on success, NULL on failure
  *
@@ -51,16 +34,15 @@ void	*gc_track(t_gc_context *contex, void *ptr)
 
 	if (!contex || !ptr)
 		return (NULL);
-	size = gc_estimate_size(ptr);
-	if (size == 0)
-		size = 256;
-	meta = gc_create_meta(ptr, size, contex->scope_depth);
+	size = GC_TRACK_DEFAULT_SIZE;
+	meta = gc_meta_create(ptr, size, contex->scope_depth, 0);
 	if (!meta)
 		return (NULL);
-	gc_add_to_global(contex, meta);
-	if (contex->current_scope)
-		gc_add_to_scope(contex, meta);
-	gc_hash_add(contex, ptr, meta);
+	if (gc_meta_register(contex, ptr, meta) != GC_SUCCESS)
+	{
+		free(meta);
+		return (NULL);
+	}
 	gc_update_stats(contex, size);
 	return (ptr);
 }
@@ -79,13 +61,14 @@ void	*gc_track_sized(t_gc_context *contex, void *ptr, size_t size)
 
 	if (!contex || !ptr || size == 0)
 		return (NULL);
-	meta = gc_create_meta(ptr, size, contex->scope_depth);
+	meta = gc_meta_create(ptr, size, contex->scope_depth, 0);
 	if (!meta)
 		return (NULL);
-	gc_add_to_global(contex, meta);
-	if (contex->current_scope)
-		gc_add_to_scope(contex, meta);
-	gc_hash_add(contex, ptr, meta);
+	if (gc_meta_register(contex, ptr, meta) != GC_SUCCESS)
+	{
+		free(meta);
+		return (NULL);
+	}
 	gc_update_stats(contex, size);
 	return (ptr);
 }
@@ -100,35 +83,6 @@ void	*gc_track_sized(t_gc_context *contex, void *ptr, size_t size)
  *   gc_untrack(gc, path);
  *   free(path);
  */
-static void	gc_remove_from_scope(t_gc_context *contex, t_gc_allocation *alloc)
-{
-	t_gc_scope		*scope;
-	t_gc_allocation	*current;
-	t_gc_allocation	*prev;
-
-	scope = contex->current_scope;
-	if (!scope)
-		return ;
-	prev = NULL;
-	current = scope->first;
-	while (current)
-	{
-		if (current == alloc)
-		{
-			if (prev)
-				prev->scope_next = current->scope_next;
-			else
-				scope->first = current->scope_next;
-			if (scope->last == current)
-				scope->last = prev;
-			scope->allocation_count--;
-			return ;
-		}
-		prev = current;
-		current = current->scope_next;
-	}
-}
-
 void	gc_untrack(t_gc_context *contex, void *ptr)
 {
 	t_gc_allocation	*alloc;
@@ -138,16 +92,7 @@ void	gc_untrack(t_gc_context *contex, void *ptr)
 	alloc = gc_find_allocation(contex, ptr);
 	if (!alloc)
 		return ;
-	if (alloc->prev)
-		alloc->prev->next = alloc->next;
-	else
-		contex->all_allocations = alloc->next;
-	if (alloc->next)
-		alloc->next->prev = alloc->prev;
-	else
-		contex->all_allocations_tail = alloc->prev;
-	gc_remove_from_scope(contex, alloc);
-	gc_hash_remove(contex, ptr);
+	gc_alloc_detach(contex, alloc);
 	contex->total_freed += alloc->size;
 	contex->current_usage -= alloc->size;
 	contex->free_count++;

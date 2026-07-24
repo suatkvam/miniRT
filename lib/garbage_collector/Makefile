@@ -1,4 +1,4 @@
-NAME = garbage_collecter.a
+NAME = garbage_collector.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Iinclude
@@ -48,6 +48,7 @@ SRC = memory/gc_malloc_utils.c \
       utils/gc_bzero.c \
       utils/memory_utils.c \
       utils/gc_find_allocation.c \
+      utils/gc_alloc_detach.c \
       utils/gc_hash.c \
       config/gc_set_mode.c \
       config/gc_get_mode.c \
@@ -84,10 +85,10 @@ re: fclean all
 info:
 	@printf '\n$(BLUE)══════════════════════════════════════════════════════════════$(RESET)\n'
 	@printf '$(YELLOW)To integrate into your legacy projects, add to Makefile:$(RESET)\n\n'
-	@printf '  GC_LIB = path/to/garbage_collecter.a\n'
+	@printf '  GC_LIB = path/to/garbage_collector.a\n'
 	@printf '  GC_WRAP = -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free\n\n'
 	@printf '  $$(NAME): $$(OBJS) $$(GC_LIB)\n'
 	@printf '  	$$(CC) $$(OBJS) $$(GC_LIB) $$(GC_WRAP) -o $$(NAME)\n\n'
 	@printf '$(BLUE)══════════════════════════════════════════════════════════════$(RESET)\n\n'
 
-.PHONY: all clean fclean re info info
+.PHONY: all clean fclean re info

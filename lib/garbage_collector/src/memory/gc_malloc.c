@@ -50,16 +50,13 @@ void	*gc_malloc(t_gc_context *contex, size_t size)
 	if (!ptr)
 		return (NULL);
 	meta_data = gc_meta_create(ptr, size, contex->scope_depth, from_pool);
-	if (!meta_data)
+	if (!meta_data || gc_meta_register(contex, ptr, meta_data) != GC_SUCCESS)
 	{
+		free(meta_data);
 		if (!from_pool)
 			free(ptr);
 		return (NULL);
 	}
-	gc_meta_add_global(contex, meta_data);
-	if (contex->current_scope)
-		gc_meta_add_scope(contex, meta_data);
-	gc_hash_add(contex, ptr, meta_data);
 	gc_update_and_collecte(contex, size);
 	return (ptr);
 }
