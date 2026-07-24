@@ -3,34 +3,27 @@ NAME = miniRT
 OBJ_DIR = obj
 
 LIBFT_DIR = lib/libft
-MLX_DIR = lib/mlx
+MLX_DIR = mlx
 GC_DIR = lib/garbage_collector
 
-MLX_CDN_URL = https://cdn.intra.42.fr/document/document/46469/minilibx-linux.tgz
+MLX_CDN_URL = https://cdn.intra.42.fr/document/document/51852/minilibx-linux.tgz
 MLX_LIB = $(MLX_DIR)/libmlx.a
 MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lz
 
 LIBFT_LIB = $(LIBFT_DIR)/libft.a
 LIBFT_FLAGS = -L$(LIBFT_DIR) -lft
 
-GC_LIB = $(GC_DIR)/garbage_collecter.a
-GC_FLAGS = -L$(GC_DIR) -lgarbage_collecter
+GC_LIB = garbage_collector.a
+GC_FLAGS = $(GC_DIR)/garbage_collector.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./lib/mlx \
-                -I./lexer -I./parser -I./math -I./engine -I./render
+                -I./math -I./engine -I./render
 CFLAGS += $(INCLUDE_FLAGS)
 
 RM = rm -f
 
-LEXER_SRCS		=	lexer.c \
-					tokenize.c
-PARSER_SRCS		=	parser.c \
-					dispatch.c \
-					parse_scene.c \
-					parse_objects.c \
-					parse_utils.c
 MATH_SRCS		=	vec_ops_1.c \
         			vec_ops2.c \
             		ray.c
@@ -42,8 +35,6 @@ RENDER_SRCS		=	render.c \
 					window.c
 
 SRCS =	main.c \
-		$(addprefix lexer/, $(LEXER_SRCS)) \
-		$(addprefix parser/, $(PARSER_SRCS)) \
 		$(addprefix math/, $(MATH_SRCS)) \
 		$(addprefix engine/, $(ENGINE_SRCS)) \
 		$(addprefix render/, $(RENDER_SRCS))
