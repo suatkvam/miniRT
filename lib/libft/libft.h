@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: akivam <akivam@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 20:05:53 by akivam            #+#    #+#             */
-/*   Updated: 2026/06/05 21:58:24 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/25 14:47:42 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,10 +109,10 @@ void				ft_err_putstr(char *s, int *len);
 void				ft_err_print_pointer_address(void *ptr, int *len);
 void				ft_err_puthex(unsigned int number, int *len, char *base);
 
-char	*ft_strndup(const char *str, size_t len);
-void	*ft_memmem(void *haystack, size_t haystack_len, void *needle,
-			size_t needle_len);
-int		stash_append(t_gnl *stash, char *buffer, size_t n);
-char	*get_next_line(int fd);
+char				*ft_strndup(const char *str, size_t len);
+void				*ft_memmem(void *haystack, size_t haystack_len,
+						void *needle, size_t needle_len);
+int					stash_append(t_gnl *stash, char *buffer, size_t n);
+char				*get_next_line(int fd);
 
 #endif
