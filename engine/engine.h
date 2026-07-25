@@ -6,14 +6,14 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/06/07 22:07:41 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/25 14:45:07 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	ENGINE_H
-#define	ENGINE_H
+#ifndef ENGINE_H
+# define ENGINE_H
 
-#include "types.h"
+# include "types.h"
 
 /*Ray*/
 
@@ -32,5 +32,7 @@ typedef struct s_hit
 	t_3D_vec	normal;
 	t_color		color;
 }	t_hit;
+
+t_ray	create_ray(t_3D_vec origin, t_3D_vec dir);
 
 #endif
