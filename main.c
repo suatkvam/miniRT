@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/07/24 21:28:47 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/28 19:20:57 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,26 +19,26 @@ static void	print_vec(const char *label, t_3D_vec v)
 	printf("  %s = (%.3f, %.3f, %.3f)\n", label, v.x, v.y, v.z);
 }
 
-static void	test_vector_math(void)
-{
-	t_3D_vec	a;
-	t_3D_vec	b;
+// static void	test_vector_math(void)
+// {
+// 	t_3D_vec	a;
+// 	t_3D_vec	b;
 
-	a = (t_3D_vec){1.0f, 2.0f, 3.0f};
-	b = (t_3D_vec){4.0f, -1.0f, 2.0f};
-	printf("--- vector math test ---\n");
-	print_vec("a", a);
-	print_vec("b", b);
-	print_vec("a + b", vec3_add(a, b));
-	print_vec("a - b", vec3_sub(a, b));
-	print_vec("a * 2", vec3_mul(a, 2.0f));
-	print_vec("a / 2", vec3_div(a, 2.0f));
-	print_vec("-a", vec3_negate(a));
-	print_vec("a x b", vec3_cross(a, b));
-	printf("  a . b = %.3f\n", vec3_dot(a, b));
-	printf("  |a| = %.3f\n", vec3_length(a));
-	print_vec("normalize(a)", vec3_normalize(a));
-}
+// 	a = (t_3D_vec){1.0f, 2.0f, 3.0f};
+// 	b = (t_3D_vec){4.0f, -1.0f, 2.0f};
+// 	printf("--- vector math test ---\n");
+// 	print_vec("a", a);
+// 	print_vec("b", b);
+// 	print_vec("a + b", vec3_add(a, b));
+// 	print_vec("a - b", vec3_sub(a, b));
+// 	print_vec("a * 2", vec3_mul(a, 2.0f));
+// 	print_vec("a / 2", vec3_div(a, 2.0f));
+// 	print_vec("-a", vec3_negate(a));
+// 	print_vec("a x b", vec3_cross(a, b));
+// 	printf("  a . b = %.3f\n", vec3_dot(a, b));
+// 	printf("  |a| = %.3f\n", vec3_length(a));
+// 	print_vec("normalize(a)", vec3_normalize(a));
+// }
 
 static void	fill_scene(t_scene *scene)
 {
@@ -129,7 +129,7 @@ int	main(void)
 {
 	t_scene	scene;
 
-	test_vector_math();
+	// test_vector_math();
 	fill_scene(&scene);
 	print_scene(&scene);
 	return (0);
