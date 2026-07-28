@@ -6,14 +6,19 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 14:33:39 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/25 15:00:18 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/28 19:54:07 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "engine.h"
 #include "math3d.h"
 
-t_ray	create_ray(t_3D_vec origin, t_3D_vec dir)
+/*
+** Constructs a ray from an origin point and a direction vector.
+** The direction is normalized so that the parameter 't' along
+** the ray corresponds to actual distance traveled.
+*/
+t_ray	init_ray(t_3D_vec origin, t_3D_vec dir)
 {
 	t_ray	ray;
 
@@ -22,12 +27,8 @@ t_ray	create_ray(t_3D_vec origin, t_3D_vec dir)
 	return (ray);
 }
 
+// Returns the point on the ray at parameter t: P(t) = origin + t * direction
 t_3D_vec	ray_at(t_ray ray, float t)
 {
-	t_3D_vec	point;
-
-	point.x = ray.origin.x + (t * ray.dir.x);
-	point.y = ray.origin.y + (t * ray.dir.y);
-	point.z = ray.origin.z + (t * ray.dir.z);
-	return (point);
+	return (vec3_add(ray.origin, vec3_mul(ray.dir, t)));
 }
