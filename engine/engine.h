@@ -6,13 +6,14 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/29 19:49:41 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/29 20:21:52 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ENGINE_H
 # define ENGINE_H
 
+#include "engine_settings.h"
 # include "types.h"
 
 /*Ray*/
@@ -48,5 +49,6 @@ t_3D_vec			ray_at(t_ray ray, float t);
 /*camera prepare render fuction*/
 t_camera_vectors	get_camera_vec(t_3D_vec dir);
 float				get_viewport_height(float fov);
+float				get_viewport_width(float get_viewport_height);
 
 #endif
