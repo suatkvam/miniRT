@@ -1,0 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   camera.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/29 18:58:40 by akivam            #+#    #+#             */
+/*   Updated: 2026/07/29 19:54:43 by akivam           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "engine.h"
+
+/*
+** Computes the viewport's full height at a distance of 1 unit
+** from the camera, based on the horizontal FOV (in degrees).
+** viewport_height = 2 * tan(fov_in_radians / 2)
+*/
+static float	deg_to_rad(float degree)
+{
+	return (degree * M_PI / 180.0f);
+}
+
+/*
+** Derives camera's local basis vectors (forward, right, up)
+** from the camera's view direction.
+** Uses world-up (0, 1, 0) as reference to compute right via cross product.
+*/
+t_camera_vectors	get_camera_vec(t_3D_vec dir)
+{
+	t_camera_vectors	camera_vec;
+	t_3D_vec			world_up;
+
+	if (fabsf(dir.y) == 1.0f)
+		world_up = (t_3D_vec){1.0f, 0.0f, 0.0f};
+	else
+		world_up = (t_3D_vec){0.0f, 1.0f, 0.0f};
+	camera_vec.forward = vec3_normalize(dir);
+	camera_vec.right = vec3_normalize(vec3_cross(world_up, camera_vec.forward));
+	camera_vec.up = vec3_cross(camera_vec.forward, camera_vec.right);
+	return (camera_vec);
+}
+
+/*
+** Computes the viewport's full height at a distance of 1 unit
+** from the camera, based on the horizontal FOV (in degrees).
+** viewport_height = 2 * tan(fov_in_radians / 2)
+*/
+float	get_viewport_height(float fov)
+{
+	return (2 * tanf(deg_to_rad(fov) / 2));
+}
