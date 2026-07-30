@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/29 20:14:13 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/30 16:18:16 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define ENGINE_SETTINGS_H
 
 # ifndef WIDTH
-#  define WIDT 800
+#  define WIDTH 800
 # endif
 
 # ifndef HEIGHT
