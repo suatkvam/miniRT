@@ -25,12 +25,17 @@ CFLAGS += $(INCLUDE_FLAGS)
 RM = rm -f
 
 MATH_SRCS		=	vec_ops_1.c \
-        			vec_ops2.c 
-ENGINE_SRCS		=	engine.c \
+        			vec_ops2.c
+
+ENGINE_SRCS		=	camera.c \
+					engine.c \
+					generate_ray.c \
+					intersect_sphere.c \
 					intersect.c \
 					lighting.c \
 					ray.c \
 					shadow.c
+
 RENDER_SRCS		=	render.c \
 					window.c
 

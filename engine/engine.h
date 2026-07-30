@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/30 19:32:51 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/30 21:49:49 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@
 # include "engine_settings.h"
 # include "types.h"
 
+# define TRUE 1
+# define FALSE 0
+
+typedef int	t_bool;
+
 /*Ray*/
 
 /*Ray - origin point and normalize direction*/
@@ -24,6 +29,8 @@ typedef struct s_ray
 	t_3D_vec	origin;
 	t_3D_vec	dir;
 }	t_ray;
+
+/*Camera*/
 
 /* Camera local basis vectors - derived from camera.dir at render time */
 typedef struct s_camera_vectors
@@ -57,5 +64,13 @@ t_3D_vec			ray_at(t_ray ray, float t);
 t_camera_vectors	get_camera_vec(t_3D_vec dir);
 float				get_viewport_height(float fov);
 float				get_viewport_width(float get_viewport_height);
+
+/*generate ray*/
+t_3D_vec			get_ndc(int x, int y);
+t_viewport			get_viewport(float fov);
+t_ray				generate_ray(int x, int y, t_camera camera,
+						t_camera_vectors cam_vec);
+/*intercestion*/
+t_bool				intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit);
 
 #endif
