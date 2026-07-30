@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 18:58:40 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/30 16:18:38 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/30 19:28:25 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ float	get_viewport_height(float fov)
 	return (2 * tanf(deg_to_rad(fov) / 2));
 }
 
-float				get_viewport_width(float fov)
+float	get_viewport_width(float fov)
 {
 	return (get_viewport_height(fov) * (WIDTH / (float)HEIGHT));
 }
