@@ -31,6 +31,7 @@ ENGINE_SRCS		=	camera.c \
 					engine.c \
 					generate_ray.c \
 					intersect_sphere.c \
+					intersect_plane.c \
 					intersect.c \
 					lighting.c \
 					ray.c \

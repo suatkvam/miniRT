@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/30 21:49:49 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/31 22:04:55 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,11 @@ t_viewport			get_viewport(float fov);
 t_ray				generate_ray(int x, int y, t_camera camera,
 						t_camera_vectors cam_vec);
 /*intercestion*/
+
+/*sphere*/
 t_bool				intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit);
+
+/*plane*/
+t_bool				intersect_plane(t_ray ray, t_plane plane, t_hit *hit);
 
 #endif
