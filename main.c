@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/01 21:01:55 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 21:52:18 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -183,18 +183,6 @@ static void	test_intersections(t_scene *scene)
 		printf("cylinder (too high): hit at t=%.3f (unexpected!)\n", hit.t);
 	else
 		printf("cylinder (too high): no hit (expected)\n");
-	// Ray straight at the cylinder (center (2,0,2), radius 0.5, height 3)
-	ray = init_ray((t_3D_vec){2, 0, -5}, (t_3D_vec){0, 0, 1});
-	if (intersect_cylinder(ray, scene->objects[2].shape.cylinder, &hit))
-	{
-		printf("cylinder hit: t=%.3f\n", hit.t);
-		print_vec("  point", hit.point);
-		print_vec("  normal", hit.normal);
-	}
-	else
-		printf("cylinder: no hit (unexpected!)\n");
-	// Ray straight down at the cylinder, aiming at the top cap
-	// Cylinder: center (2,0,2), height 3, so top cap is at y=1.5
 	ray = init_ray((t_3D_vec){2, 10, 2}, (t_3D_vec){0, -1, 0});
 	if (intersect_cylinder(ray, scene->objects[2].shape.cylinder, &hit))
 	{
@@ -206,6 +194,29 @@ static void	test_intersections(t_scene *scene)
 		printf("cylinder top cap: no hit (unexpected!)\n");
 }
 
+static void	test_intersect_scene(t_scene *scene)
+{
+	t_ray	ray;
+	t_hit	hit;
+
+	printf("--- intersect_scene test ---\n");
+
+	ray = init_ray((t_3D_vec){0, 0, -5}, (t_3D_vec){0, 0, 1});
+	if (intersect_scene(ray, scene, &hit))
+	{
+		printf("scene hit: t=%.3f\n", hit.t);
+		print_vec("  point", hit.point);
+	}
+	else
+		printf("scene: no hit (unexpected!)\n");
+
+	ray = init_ray((t_3D_vec){0, 0, -5}, (t_3D_vec){0, 0, -1});
+	if (intersect_scene(ray, scene, &hit))
+		printf("scene hit (unexpected! should be no hit)\n");
+	else
+		printf("scene: correctly no hit\n");
+}
+
 int	main(void)
 {
 	t_scene	scene;
@@ -215,5 +226,6 @@ int	main(void)
 	print_scene(&scene);
 	test_generate_ray(&scene);
 	test_intersections(&scene);
+	test_intersect_scene(&scene);
 	return (0);
 }

@@ -13,7 +13,7 @@ MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lz
 LIBFT_LIB = $(LIBFT_DIR)/libft.a
 LIBFT_FLAGS = -L$(LIBFT_DIR) -lft
 
-GC_LIB = garbage_collector.a
+GC_LIB = $(GC_DIR)/garbage_collector.a
 GC_FLAGS = $(GC_DIR)/garbage_collector.a
 
 CC = cc
