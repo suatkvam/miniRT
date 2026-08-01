@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/31 22:04:55 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 18:29:03 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,12 @@ typedef struct s_hit
 	t_color		color;
 }	t_hit;
 
+typedef struct s_quadratic
+{
+	float	a;
+	float	b;
+}	t_quadratic;
+
 /*ray functions*/
 t_ray				init_ray(t_3D_vec origin, t_3D_vec dir);
 t_3D_vec			ray_at(t_ray ray, float t);
@@ -77,5 +83,8 @@ t_bool				intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit);
 
 /*plane*/
 t_bool				intersect_plane(t_ray ray, t_plane plane, t_hit *hit);
+
+t_bool				intersect_cylinder(t_ray ray, t_cylinder cylinder,
+						t_hit *hit);
 
 #endif
