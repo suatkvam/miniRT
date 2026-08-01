@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/01 18:45:27 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 21:01:24 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,12 @@ typedef struct s_hit
 	t_color			color;
 }					t_hit;
 
-typedef struct s_quadratic
+/*cylender caps*/
+typedef struct s_cap_hit
 {
-	float			a;
-	float			b;
-}					t_quadratic;
+	float			t;
+	t_bool			is_top;
+}					t_cap_hit;
 
 /*ray functions*/
 t_ray				init_ray(t_3D_vec origin, t_3D_vec dir);
@@ -86,9 +87,14 @@ t_bool				intersect_plane(t_ray ray, t_plane plane, t_hit *hit);
 
 /*cylinder*/
 t_3D_vec			get_perpendicular(t_3D_vec vec, t_3D_vec axis);
+t_bool				solve_t(t_3D_vec dir_perp, t_3D_vec orgin_perp,
+						float radius, float *t);
+t_bool				is_within_height(t_ray ray, t_cylinder cylinder, float t);
 t_bool				intersect_cylinder(t_ray ray, t_cylinder cylinder,
 						t_hit *hit);
 t_3D_vec			get_cylinder_normal(t_3D_vec hit_point,
 						t_cylinder cylinder);
+t_bool				intersect_caps(t_ray ray, t_cylinder cylinder,
+						t_cap_hit *cap);
 
 #endif

@@ -6,13 +6,13 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/01 18:49:15 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 21:01:55 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "types.h"
-#include "math3d.h"
 #include "engine.h"
+#include "math3d.h"
+#include "types.h"
 #include <stdio.h>
 
 static void	print_vec(const char *label, t_3D_vec v)
@@ -102,8 +102,7 @@ static void	print_scene(t_scene *scene)
 
 	printf("--- scene ---\n");
 	printf("ambient: ratio=%.2f color=(%d,%d,%d)\n", scene->ambient.ratio,
-		scene->ambient.color.r, scene->ambient.color.g,
-		scene->ambient.color.b);
+		scene->ambient.color.r, scene->ambient.color.g, scene->ambient.color.b);
 	printf("camera: fov=%.1f\n", scene->camera.fov);
 	print_vec("  pos", scene->camera.pos);
 	print_vec("  dir", scene->camera.dir);
@@ -133,17 +132,14 @@ static void	test_generate_ray(t_scene *scene)
 
 	cam_vec = get_camera_vec(scene->camera.dir);
 	printf("--- generate_ray test ---\n");
-
 	ray = generate_ray(0, 0, scene->camera, cam_vec);
 	printf("pixel (0, 0) - top-left:\n");
 	print_vec("  origin", ray.origin);
 	print_vec("  dir", ray.dir);
-
 	ray = generate_ray(WIDTH / 2, HEIGHT / 2, scene->camera, cam_vec);
 	printf("pixel (%d, %d) - center:\n", WIDTH / 2, HEIGHT / 2);
 	print_vec("  origin", ray.origin);
 	print_vec("  dir", ray.dir);
-
 	ray = generate_ray(WIDTH - 1, HEIGHT - 1, scene->camera, cam_vec);
 	printf("pixel (%d, %d) - bottom-right:\n", WIDTH - 1, HEIGHT - 1);
 	print_vec("  origin", ray.origin);
@@ -156,7 +152,6 @@ static void	test_intersections(t_scene *scene)
 	t_hit	hit;
 
 	printf("--- intersection tests ---\n");
-
 	ray = init_ray((t_3D_vec){0, 0, -5}, (t_3D_vec){0, 0, 1});
 	if (intersect_sphere(ray, scene->objects[0].shape.sphere, &hit))
 	{
@@ -166,7 +161,6 @@ static void	test_intersections(t_scene *scene)
 	}
 	else
 		printf("sphere: no hit (unexpected!)\n");
-
 	ray = init_ray((t_3D_vec){0, 5, -5}, (t_3D_vec){0, -1, 0});
 	if (intersect_plane(ray, scene->objects[1].shape.plane, &hit))
 	{
@@ -175,7 +169,6 @@ static void	test_intersections(t_scene *scene)
 	}
 	else
 		printf("plane: no hit (unexpected!)\n");
-
 	ray = init_ray((t_3D_vec){2, 0, -5}, (t_3D_vec){0, 0, 1});
 	if (intersect_cylinder(ray, scene->objects[2].shape.cylinder, &hit))
 	{
@@ -185,12 +178,32 @@ static void	test_intersections(t_scene *scene)
 	}
 	else
 		printf("cylinder: no hit (unexpected!)\n");
-
 	ray = init_ray((t_3D_vec){2, 10, -5}, (t_3D_vec){0, 0, 1});
 	if (intersect_cylinder(ray, scene->objects[2].shape.cylinder, &hit))
 		printf("cylinder (too high): hit at t=%.3f (unexpected!)\n", hit.t);
 	else
 		printf("cylinder (too high): no hit (expected)\n");
+	// Ray straight at the cylinder (center (2,0,2), radius 0.5, height 3)
+	ray = init_ray((t_3D_vec){2, 0, -5}, (t_3D_vec){0, 0, 1});
+	if (intersect_cylinder(ray, scene->objects[2].shape.cylinder, &hit))
+	{
+		printf("cylinder hit: t=%.3f\n", hit.t);
+		print_vec("  point", hit.point);
+		print_vec("  normal", hit.normal);
+	}
+	else
+		printf("cylinder: no hit (unexpected!)\n");
+	// Ray straight down at the cylinder, aiming at the top cap
+	// Cylinder: center (2,0,2), height 3, so top cap is at y=1.5
+	ray = init_ray((t_3D_vec){2, 10, 2}, (t_3D_vec){0, -1, 0});
+	if (intersect_cylinder(ray, scene->objects[2].shape.cylinder, &hit))
+	{
+		printf("cylinder top cap hit: t=%.3f\n", hit.t);
+		print_vec("  point", hit.point);
+		print_vec("  normal", hit.normal);
+	}
+	else
+		printf("cylinder top cap: no hit (unexpected!)\n");
 }
 
 int	main(void)
@@ -202,6 +215,5 @@ int	main(void)
 	print_scene(&scene);
 	test_generate_ray(&scene);
 	test_intersections(&scene);
-
 	return (0);
 }

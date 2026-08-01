@@ -34,6 +34,8 @@ ENGINE_SRCS		=	camera.c \
 					intersect_sphere.c \
 					intersect_plane.c \
 					intersect_cylinder.c \
+					intersect_cylinder_utils.c \
+					cylinder_caps.c \
 					intersect.c \
 					lighting.c \
 					ray.c \
