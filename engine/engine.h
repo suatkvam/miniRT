@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/01 18:29:03 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 18:45:27 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,48 +19,48 @@
 # define TRUE 1
 # define FALSE 0
 
-typedef int	t_bool;
+typedef int			t_bool;
 
 /*Ray*/
 
 /*Ray - origin point and normalize direction*/
 typedef struct s_ray
 {
-	t_3D_vec	origin;
-	t_3D_vec	dir;
-}	t_ray;
+	t_3D_vec		origin;
+	t_3D_vec		dir;
+}					t_ray;
 
 /*Camera*/
 
 /* Camera local basis vectors - derived from camera.dir at render time */
 typedef struct s_camera_vectors
 {
-	t_3D_vec	forward;
-	t_3D_vec	right;
-	t_3D_vec	up;
-}	t_camera_vectors;
+	t_3D_vec		forward;
+	t_3D_vec		right;
+	t_3D_vec		up;
+}					t_camera_vectors;
 
 /* Viewport dimensions (width, height) at 1 unit distance from camera */
 typedef struct s_viewport
 {
-	float	width;
-	float	height;
-}	t_viewport;
+	float			width;
+	float			height;
+}					t_viewport;
 
 /*Hit - intersection result, distance, point, nomrmal, color*/
 typedef struct s_hit
 {
-	float		t;
-	t_3D_vec	point;
-	t_3D_vec	normal;
-	t_color		color;
-}	t_hit;
+	float			t;
+	t_3D_vec		point;
+	t_3D_vec		normal;
+	t_color			color;
+}					t_hit;
 
 typedef struct s_quadratic
 {
-	float	a;
-	float	b;
-}	t_quadratic;
+	float			a;
+	float			b;
+}					t_quadratic;
 
 /*ray functions*/
 t_ray				init_ray(t_3D_vec origin, t_3D_vec dir);
@@ -84,7 +84,11 @@ t_bool				intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit);
 /*plane*/
 t_bool				intersect_plane(t_ray ray, t_plane plane, t_hit *hit);
 
+/*cylinder*/
+t_3D_vec			get_perpendicular(t_3D_vec vec, t_3D_vec axis);
 t_bool				intersect_cylinder(t_ray ray, t_cylinder cylinder,
 						t_hit *hit);
+t_3D_vec			get_cylinder_normal(t_3D_vec hit_point,
+						t_cylinder cylinder);
 
 #endif

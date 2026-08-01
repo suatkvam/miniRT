@@ -30,6 +30,7 @@ MATH_SRCS		=	vec_ops_1.c \
 ENGINE_SRCS		=	camera.c \
 					engine.c \
 					generate_ray.c \
+					cylinder_normal.c \
 					intersect_sphere.c \
 					intersect_plane.c \
 					intersect_cylinder.c \

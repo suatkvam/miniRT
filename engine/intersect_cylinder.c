@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:52:51 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/01 18:29:44 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 18:45:46 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 ** Projects vector 'vec' onto 'axis' and subtracts the parallel
 ** component, returning only the part of 'vec' perpendicular to axis.
 */
-static t_3D_vec	get_perpendicular(t_3D_vec vec, t_3D_vec axis)
+t_3D_vec	get_perpendicular(t_3D_vec vec, t_3D_vec axis)
 {
 	float	projection_len;
 
@@ -62,8 +62,28 @@ static t_bool	solve_t(t_3D_vec dir_perp, t_3D_vec orgin_perp, float radius,
 }
 
 /*
-** Tests whether a ray intersects the infinite lateral surface of a
-** cylinder (height and cap bounds not yet applied).
+** Checks whether the intersection point at parameter t falls within
+** the cylinder's height bounds, measured along the axis from center.
+** Valid range: [-height/2, +height/2].
+*/
+static t_bool	is_within_height(t_ray ray, t_cylinder cylinder, float t)
+{
+	t_3D_vec	hit_point;
+	t_3D_vec	to_hit;
+	float		height_along_axis;
+
+	hit_point = ray_at(ray, t);
+	to_hit = vec3_sub(hit_point, cylinder.center);
+	height_along_axis = vec3_dot(to_hit, cylinder.axis);
+	if (height_along_axis < -cylinder.height / 2.0f
+		|| height_along_axis > cylinder.height / 2.0f)
+		return (FALSE);
+	return (TRUE);
+}
+
+/*
+** Tests whether a ray intersects the bounded lateral surface of a
+** cylinder (cap intersections not yet applied, normal not yet computed).
 ** On success, fills 'hit' with intersection distance, point, and color.
 */
 t_bool	intersect_cylinder(t_ray ray, t_cylinder cylinder, t_hit *hit)
@@ -77,8 +97,11 @@ t_bool	intersect_cylinder(t_ray ray, t_cylinder cylinder, t_hit *hit)
 	dir_perp = get_perpendicular(ray.dir, cylinder.axis);
 	if (!solve_t(dir_perp, orgin_perp, cylinder.diameter / 2.0f, &t))
 		return (FALSE);
+	if (!is_within_height(ray, cylinder, t))
+		return (FALSE);
 	hit->t = t;
 	hit->point = ray_at(ray, t);
+	hit->normal = get_cylinder_normal(hit->point, cylinder);
 	hit->color = cylinder.color;
 	return (TRUE);
 }
