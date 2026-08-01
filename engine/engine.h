@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/01 21:46:13 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/01 22:23:16 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ typedef struct s_cap_hit
 /*wrapper for objects*/
 typedef t_bool		(*t_intersect_func)(t_ray ray, t_object object, t_hit *hit);
 
-
 /*ray functions*/
 t_ray				init_ray(t_3D_vec origin, t_3D_vec dir);
 t_3D_vec			ray_at(t_ray ray, float t);
@@ -103,6 +102,7 @@ t_bool				intersect_caps(t_ray ray, t_cylinder cylinder,
 						t_cap_hit *cap);
 
 /*scene dispatcher*/
-t_bool				intersect_scene(t_ray ray, t_scene *scene, t_hit *closest_hit);
+t_bool				intersect_scene(t_ray ray, t_scene *scene,
+						t_hit *closest_hit);
 
 #endif
