@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/01 21:52:18 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/03 13:15:17 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -217,6 +217,23 @@ static void	test_intersect_scene(t_scene *scene)
 		printf("scene: correctly no hit\n");
 }
 
+static void	test_lighting(t_scene *scene)
+{
+	t_ray	ray;
+	t_hit	hit;
+	t_color	color;
+
+	printf("--- lighting test ---\n");
+	ray = init_ray((t_3D_vec){0, 0, -5}, (t_3D_vec){0, 0, 1});
+	if (intersect_scene(ray, scene, &hit))
+	{
+		color = calc_lighting(hit, scene);
+		printf("sphere lit color: (%d, %d, %d)\n", color.r, color.g, color.b);
+	}
+	else
+		printf("no hit (unexpected!)\n");
+}
+
 int	main(void)
 {
 	t_scene	scene;
@@ -227,5 +244,6 @@ int	main(void)
 	test_generate_ray(&scene);
 	test_intersections(&scene);
 	test_intersect_scene(&scene);
+	test_lighting(&scene);
 	return (0);
 }
