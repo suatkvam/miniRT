@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:23:44 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/03 13:14:04 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/03 17:54:25 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,13 @@ t_color	calc_lighting(t_hit hit, t_scene *scene)
 	result = calc_ambient(hit, scene->ambient);
 	while (i < scene->light_count)
 	{
-		diffuse = calc_diffuse(hit, scene->light[i]);
-		result.r += diffuse.r;
-		result.g += diffuse.g;
-		result.b += diffuse.b;
+		if (!is_in_shadow(hit, scene->light[i], scene))
+		{
+			diffuse = calc_diffuse(hit, scene->light[i]);
+			result.r += diffuse.r;
+			result.g += diffuse.g;
+			result.b += diffuse.b;
+		}
 		i++;
 	}
 	return (result);

@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/03 13:15:17 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/03 15:23:15 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -234,6 +234,58 @@ static void	test_lighting(t_scene *scene)
 		printf("no hit (unexpected!)\n");
 }
 
+static void	test_shadow(t_scene *scene)
+{
+	t_ray	ray;
+	t_hit	hit;
+	t_color	color;
+
+	printf("--- shadow test ---\n");
+
+	// Sphere hit point, lit normally (baseline, no obstruction)
+	ray = init_ray((t_3D_vec){0, 0, -5}, (t_3D_vec){0, 0, 1});
+	intersect_scene(ray, scene, &hit);
+	color = calc_lighting(hit, scene);
+	printf("sphere (no shadow): (%d, %d, %d)\n", color.r, color.g, color.b);
+
+	// Manually check is_in_shadow for the same hit and the scene's light
+	if (is_in_shadow(hit, scene->light[0], scene))
+		printf("is_in_shadow: TRUE (unexpected!)\n");
+	else
+		printf("is_in_shadow: FALSE (expected, nothing blocks the light)\n");
+}
+
+static void	test_shadow_blocked(t_scene *scene)
+{
+	t_ray	ray;
+	t_hit	hit;
+	t_color	color;
+	int		saved_count;
+
+	printf("--- shadow blocked test ---\n");
+	ray = init_ray((t_3D_vec){0, 0, -5}, (t_3D_vec){0, 0, 1});
+	intersect_scene(ray, scene, &hit);
+
+	// Temporarily add a blocking sphere between the hit point and light[0]
+	saved_count = scene->obj_count;
+	scene->objects[scene->obj_count].type = OBJ_SPHERE;
+	scene->objects[scene->obj_count].shape.sphere.center = (t_3D_vec){1, 1, -2};
+	scene->objects[scene->obj_count].shape.sphere.diameter = 3.0f;
+	scene->objects[scene->obj_count].shape.sphere.color = (t_color){0, 0, 0};
+	scene->obj_count++;
+
+	if (is_in_shadow(hit, scene->light[0], scene))
+		printf("is_in_shadow: TRUE (expected, blocker is in the way)\n");
+	else
+		printf("is_in_shadow: FALSE (unexpected!)\n");
+
+	color = calc_lighting(hit, scene);
+	printf("sphere (blocked): (%d, %d, %d) - should be ambient only (51,0,0)\n",
+		color.r, color.g, color.b);
+
+	scene->obj_count = saved_count;   // restore original scene
+}
+
 int	main(void)
 {
 	t_scene	scene;
@@ -245,5 +297,7 @@ int	main(void)
 	test_intersections(&scene);
 	test_intersect_scene(&scene);
 	test_lighting(&scene);
+	test_shadow(&scene);
+	test_shadow_blocked(&scene);
 	return (0);
 }
