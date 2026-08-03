@@ -16,6 +16,10 @@ LIBFT_FLAGS = -L$(LIBFT_DIR) -lft
 GC_LIB = $(GC_DIR)/garbage_collector.a
 GC_FLAGS = $(GC_DIR)/garbage_collector.a
 
+MATH_DIR = math
+MATH_LIB = $(MATH_DIR)/libmath3d.a
+MATH_FLAGS = -L$(MATH_DIR) -lmath3d
+
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./lib/mlx \
@@ -23,9 +27,6 @@ INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./lib/mlx
 CFLAGS += $(INCLUDE_FLAGS)
 
 RM = rm -f
-
-MATH_SRCS		=	vec_ops_1.c \
-        			vec_ops2.c
 
 ENGINE_SRCS		=	camera.c \
 					engine.c \
@@ -37,6 +38,8 @@ ENGINE_SRCS		=	camera.c \
 					intersect_cylinder_utils.c \
 					cylinder_caps.c \
 					intersect.c \
+					ambient_lighting.c \
+					diffuse_lighting.c \
 					lighting.c \
 					ray.c \
 					shadow.c
@@ -45,7 +48,6 @@ RENDER_SRCS		=	render.c \
 					window.c
 
 SRCS =	main.c \
-		$(addprefix math/, $(MATH_SRCS)) \
 		$(addprefix engine/, $(ENGINE_SRCS)) \
 		$(addprefix render/, $(RENDER_SRCS))
 
@@ -63,7 +65,6 @@ BONUS_SRCS =	main.c \
 				$(filter-out parser/dispatch.c parser/parse_objects.c, \
 					$(addprefix parser/, $(PARSER_SRCS))) \
 				$(addprefix parser/, $(BONUS_PARSER_SRCS)) \
-				$(addprefix math/, $(MATH_SRCS)) \
 				$(filter-out engine/intersect.c engine/lighting.c, \
 					$(addprefix engine/, $(ENGINE_SRCS))) \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
@@ -75,17 +76,17 @@ BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB)
+$(NAME): $(OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB) $(MATH_LIB)
 	@echo "Linking $(NAME)..."
-	@$(CC) $(OBJS) $(LIBFT_FLAGS) $(GC_FLAGS) $(MLX_FLAGS) -o $(NAME)
+	@$(CC) $(OBJS) $(LIBFT_FLAGS) $(GC_FLAGS) $(MLX_FLAGS) $(MATH_FLAGS) -o $(NAME)
 	@echo "\033[32mSuccessfully built $(NAME)!\033[0m"
 
-bonus: $(BONUS_OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB)
+bonus: $(BONUS_OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB) $(MATH_LIB)
 	@echo "Linking $(NAME) with bonus..."
-	@$(CC) $(BONUS_OBJS) $(LIBFT_FLAGS) $(GC_FLAGS) $(MLX_FLAGS) -pthread -o $(NAME)
+	@$(CC) $(BONUS_OBJS) $(LIBFT_FLAGS) $(GC_FLAGS) $(MATH_FLAGS) $(MLX_FLAGS) -pthread -o $(NAME)
 	@echo "\033[32mSuccessfully built $(NAME) with bonus!\033[0m"
 
-$(OBJ_DIR)/%.o: %.c $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB)
+$(OBJ_DIR)/%.o: %.c $(LIBFT_LIB) $(GC_LIB) $(MATH_LIB) $(MLX_LIB)
 	@mkdir -p $(@D)
 	@echo "Compiling $<..."
 	@$(CC) $(CFLAGS) -c $< -o $@
@@ -97,6 +98,10 @@ $(LIBFT_LIB):
 $(GC_LIB):
 	@echo "Building gc..."
 	@make -s -C $(GC_DIR)
+
+$(MATH_LIB):
+	@echo "Building mathlib..."
+	@make -s -C $(MATH_DIR)
 
 $(MLX_LIB):
 	@if [ ! -d "$(MLX_DIR)" ]; then \
@@ -126,12 +131,14 @@ clean:
 	@if [ -d "$(LIBFT_DIR)" ]; then make -s -C $(LIBFT_DIR) clean; fi
 	@if [ -d "$(GC_DIR)" ]; then make -s -C $(GC_DIR) clean; fi
 	@if [ -d "$(MLX_DIR)" ]; then make -s -C $(MLX_DIR) clean; fi
+	@if [ -d "$(MATH_DIR)" ]; then make -s -C $(MATH_DIR) clean; fi
 	@$(RM) -r $(OBJ_DIR)
 	@echo "Cleaned object files."
 
 fclean: clean
 	@if [ -d "$(LIBFT_DIR)" ]; then make -s -C $(LIBFT_DIR) fclean; fi
 	@if [ -d "$(GC_DIR)" ]; then make -s -C $(GC_DIR) fclean; fi
+	@if [ -d "$(MATH_DIR)" ]; then make -s -C $(MATH_DIR) fclean; fi
 	@$(RM) $(NAME)
 	@echo "Removed binary: $(NAME)."
 
