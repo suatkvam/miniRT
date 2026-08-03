@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:32:29 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/03 11:16:57 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/03 17:53:36 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@
 */
 t_color	calc_diffuse(t_hit hit, t_light light)
 {
-	t_3D_vec light_dir;
-	float diffuse_factor;
-	t_color result;
+	t_3D_vec	light_dir;
+	float		diffuse_factor;
+	t_color		result;
 
 	light_dir = vec3_normalize(vec3_sub(light.pos, hit.point));
 	diffuse_factor = maxf(0, vec3_dot(hit.normal, light_dir));
@@ -32,6 +32,5 @@ t_color	calc_diffuse(t_hit hit, t_light light)
 		* diffuse_factor;
 	result.b = hit.color.b * (light.color.b / 255.0f) * light.brightness
 		* diffuse_factor;
-
 	return (result);
 }

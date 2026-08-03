@@ -15,13 +15,12 @@
 
 #include "math3d.h"
 
-
 /*
 ** Adds two vectors component-wise: (a.x+b.x, a.y+b.y, a.z+b.z)
 */
 t_3D_vec	vec3_add(t_3D_vec a, t_3D_vec b)
 {
-	t_3D_vec result;
+	t_3D_vec	result;
 
 	result.x = a.x + b.x;
 	result.y = a.y + b.y;
@@ -34,7 +33,7 @@ t_3D_vec	vec3_add(t_3D_vec a, t_3D_vec b)
 */
 t_3D_vec	vec3_sub(t_3D_vec a, t_3D_vec b)
 {
-	t_3D_vec result;
+	t_3D_vec	result;
 
 	result.x = a.x - b.x;
 	result.y = a.y - b.y;
@@ -47,7 +46,7 @@ t_3D_vec	vec3_sub(t_3D_vec a, t_3D_vec b)
 */
 t_3D_vec	vec3_mul(t_3D_vec v, float scalar)
 {
-	t_3D_vec result;
+	t_3D_vec	result;
 
 	result.x = v.x * scalar;
 	result.y = v.y * scalar;
@@ -61,7 +60,7 @@ t_3D_vec	vec3_mul(t_3D_vec v, float scalar)
 */
 t_3D_vec	vec3_div(t_3D_vec v, float scalar)
 {
-	t_3D_vec result;
+	t_3D_vec	result;
 
 	result.x = v.x / scalar;
 	result.y = v.y / scalar;
