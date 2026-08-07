@@ -39,24 +39,26 @@ size_t	gc_hash_ptr(void *ptr)
 /*
 	add allocation to hash table
 	creates bucket and adds to font of chain (O(1))
+	returns GC_SUCCESS or GC_ERROR on bucket allocation failure
 */
 
-void	gc_hash_add(t_gc_context *contex, void *ptr,
+int	gc_hash_add(t_gc_context *contex, void *ptr,
 		t_gc_allocation *allocation)
 {
 	t_gc_hash_bucket	*bucket;
 	size_t				index;
 
 	if (!contex || !ptr || !allocation)
-		return ;
+		return (GC_ERROR);
 	bucket = (t_gc_hash_bucket *)malloc(sizeof(t_gc_hash_bucket));
 	if (!bucket)
-		return ;
+		return (GC_ERROR);
 	bucket->ptr = ptr;
 	bucket->allocation = allocation;
 	index = gc_hash_ptr(ptr);
 	bucket->next = contex->hash_table[index];
 	contex->hash_table[index] = bucket;
+	return (GC_SUCCESS);
 }
 
 /*

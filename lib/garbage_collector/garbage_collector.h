@@ -62,6 +62,7 @@ void			gc_destroy(t_gc_context *context);
 void			*gc_malloc(t_gc_context *contex, size_t size);
 void			*gc_calloc(t_gc_context *contex, size_t nmumb, size_t size);
 void			*gc_realloc(t_gc_context *contex, void *ptr, size_t size);
+void			gc_free(t_gc_context *contex, void *ptr);
 void			*gc_track(t_gc_context *contex, void *ptr);
 void			*gc_track_sized(t_gc_context *contex, void *ptr, size_t size);
 void			gc_untrack(t_gc_context *contex, void *ptr);

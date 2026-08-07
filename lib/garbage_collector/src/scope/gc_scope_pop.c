@@ -13,19 +13,6 @@
 #include "internal_collector.h"
 #include <stdlib.h>
 
-/*remove allocation from global doublt-linked list*/
-static void	gc_remove_global(t_gc_context *contex, t_gc_allocation *alloc)
-{
-	if (alloc->prev)
-		alloc->prev->next = alloc->next;
-	else
-		contex->all_allocations = alloc->next;
-	if (alloc->next)
-		alloc->next->prev = alloc->prev;
-	else
-		contex->all_allocations_tail = alloc->prev;
-}
-
 /*update statistics when freeing allocation*/
 static void	gc_update_free_stats(t_gc_context *contex, size_t size)
 {
@@ -44,7 +31,8 @@ static void	gc_free_scope_allocs(t_gc_context *contex, t_gc_scope *scope)
 	while (current)
 	{
 		next = current->scope_next;
-		gc_remove_global(contex, current);
+		gc_alloc_remove_from_list(contex, current);
+		gc_hash_remove(contex, current->ptr);
 		gc_update_free_stats(contex, current->size);
 		if (current->from_pool == 0)
 			free(current->ptr);

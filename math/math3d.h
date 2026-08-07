@@ -26,6 +26,14 @@ typedef struct s_3D_vec
 	float	z;
 }			t_3D_vec;
 
+/*discriminant structer*/
+typedef struct s_quadratic
+{
+	float			a;
+	float			b;
+}					t_quadratic;
+
+/*vector operations*/
 t_3D_vec	vec3_add(t_3D_vec a, t_3D_vec b);
 t_3D_vec	vec3_sub(t_3D_vec a, t_3D_vec b);
 t_3D_vec	vec3_mul(t_3D_vec v, float scalar);
@@ -35,5 +43,8 @@ float		vec3_dot(t_3D_vec a, t_3D_vec b);
 float		vec3_length(t_3D_vec v);
 t_3D_vec	vec3_normalize(t_3D_vec v);
 t_3D_vec	vec3_negate(t_3D_vec v);
+
+/*simple operations*/
+float		maxf(float a, float b);
 
 #endif

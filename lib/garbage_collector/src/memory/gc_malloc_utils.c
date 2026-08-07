@@ -68,7 +68,26 @@ void	gc_meta_add_scope(t_gc_context *contex, t_gc_allocation *meta_data)
 	scope->allocation_count++;
 }
 
-/* update stasts and trigger auto-collection if needed*/
+/*
+ * register metadata in hash table, global list and current scope
+ * hash first: it is the only step that can fail, so nothing to undo
+*/
+int	gc_meta_register(t_gc_context *contex, void *ptr,
+		t_gc_allocation *meta_data)
+{
+	if (gc_hash_add(contex, ptr, meta_data) != GC_SUCCESS)
+		return (GC_ERROR);
+	gc_meta_add_global(contex, meta_data);
+	if (contex->current_scope)
+		gc_meta_add_scope(contex, meta_data);
+	return (GC_SUCCESS);
+}
+
+/*
+ * update stasts and trigger auto-collection if needed
+ * skips collection when no scope exists: a scopeless allocation is
+ * unmarked, so collecting here would free the block just returned
+*/
 void	gc_update_and_collecte(t_gc_context *contex, size_t size)
 {
 	contex->total_allocated += size;
@@ -76,7 +95,7 @@ void	gc_update_and_collecte(t_gc_context *contex, size_t size)
 	contex->allocation_count++;
 	if (contex->current_usage > contex->peak_usage)
 		contex->peak_usage = contex->current_usage;
-	if (!contex->auto_collect)
+	if (!contex->auto_collect || !contex->current_scope)
 		return ;
 	if (contex->current_usage >= contex->collect_threshold)
 		gc_collect(contex);

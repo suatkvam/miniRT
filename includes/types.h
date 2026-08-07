@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/02 15:03:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/06/07 22:40:00 by akivam           ###   ########.fr       */
+/*   Updated: 2026/07/28 20:29:13 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 #  define MAX_LIGHTS 16
 # endif
 
-/*shared data types for miniRT- used bby both parser and engine*/
+/*shared data types for miniRT- used by both parser and engine*/
 # include "math3d.h"
 
 /*Settings*/
