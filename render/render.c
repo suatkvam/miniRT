@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 20:06:39 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/03 21:56:31 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/07 18:57:17 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ t_window	init_window(void)
 ** pixel format expected by MLX (0xRRGGBB): red in bits 16-23,
 ** green in bits 8-15, blue in bits 0-7.
 */
-static	int color_to_int(t_color color)
+static int	color_to_int(t_color color)
 {
 	return ((color.r << 16) | (color.g << 8) | color.b);
 }
@@ -54,4 +54,48 @@ void	put_pixel(t_window *window, int x, int y, t_color color)
 	dest = window->addr + (y * window->line_length + x * (window->bit_per_px
 				/ 8));
 	*(unsigned int *)dest = color_to_int(color);
+}
+
+/*
+** Renders a single pixel: casts a ray through it, finds the nearest
+** scene intersection (if any), computes lighting, and writes the
+** resulting color into the image buffer. Unhit pixels render black.
+*/
+static void	render_pixel(t_window *window, t_scene *scene,
+		t_camera_vectors cam_vec, t_pixel pixel)
+{
+	t_ray	ray;
+	t_hit	hit;
+	t_color	color;
+
+	ray = generate_ray(pixel.x, pixel.y, scene->camera, cam_vec);
+	if (intersect_scene(ray, scene, &hit) == TRUE)
+		color = calc_lighting(hit, scene);
+	else
+		color = (t_color){0, 0, 0};
+	put_pixel(window, pixel.x, pixel.y, color);
+}
+
+/*
+** Renders the full scene by iterating over every pixel (WIDTH x
+** HEIGHT), computing camera basis vectors once beforehand since
+** they don't change per pixel.
+*/
+void	render_scene(t_window *window, t_scene *scene)
+{
+	t_camera_vectors	cam_vec;
+	t_pixel				pixel;
+
+	cam_vec = get_camera_vec(scene->camera.dir);
+	pixel.y = 0;
+	while (pixel.y < HEIGHT)
+	{
+		pixel.x = 0;
+		while (pixel.x < WIDTH)
+		{
+			render_pixel(window, scene, cam_vec, pixel);
+			pixel.x++;
+		}
+		pixel.y++;
+	}
 }

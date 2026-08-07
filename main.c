@@ -6,14 +6,16 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/03 15:23:15 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/07 18:52:29 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "engine.h"
+#include "render.h"
 #include "math3d.h"
 #include "types.h"
 #include <stdio.h>
+#include "mlx.h"
 
 static void	print_vec(const char *label, t_3D_vec v)
 {
@@ -288,9 +290,9 @@ static void	test_shadow_blocked(t_scene *scene)
 
 int	main(void)
 {
-	t_scene	scene;
+	t_scene		scene;
+	t_window	window;
 
-	// test_vector_math();
 	fill_scene(&scene);
 	print_scene(&scene);
 	test_generate_ray(&scene);
@@ -299,5 +301,10 @@ int	main(void)
 	test_lighting(&scene);
 	test_shadow(&scene);
 	test_shadow_blocked(&scene);
+
+	window = init_window();
+	render_scene(&window, &scene);
+	mlx_put_image_to_window(window.mlx, window.win, window.img, 0, 0);
+	mlx_loop(window.mlx);
 	return (0);
 }

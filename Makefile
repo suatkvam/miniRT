@@ -22,7 +22,7 @@ MATH_FLAGS = -L$(MATH_DIR) -lmath3d
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./lib/mlx \
+INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./mlx \
                 -I./math -I./engine -I./render
 CFLAGS += $(INCLUDE_FLAGS)
 
