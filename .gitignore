@@ -56,4 +56,10 @@ dkms.conf
 
 
 *.CLAUDE.md
-minirt.pdf
+minirt.*
+
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
