@@ -6,13 +6,14 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/15 00:12:06 by harici           ###   ########.fr       */
+/*   Updated: 2026/08/15 01:11:21 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "engine.h"
 #include "render.h"
 #include "events.h"
+#include "parser.h"
 #include "math3d.h"
 #include "types.h"
 #include <stdio.h>
@@ -301,11 +302,13 @@ static void	test_shadow_blocked(t_scene *scene)
 ** Measured with ASan: 1456 bytes leak in 5 allocations without it,
 ** including the 136-byte block mlx_init() allocates.
 */
-int	main(void)
+int	main(int argc, char **argv)
 {
 	t_scene		scene;
 	t_window	window;
 
+	if (!validate_input(argc, argv))
+		return (1);
 	fill_scene(&scene);
 	print_scene(&scene);
 	test_generate_ray(&scene);
