@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 04:58:49 by harici            #+#    #+#             */
-/*   Updated: 2026/08/15 01:11:21 by harici           ###   ########.fr       */
+/*   Updated: 2026/08/15 18:57:53 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -290,19 +290,7 @@ static void	test_shadow_blocked(t_scene *scene)
 	scene->obj_count = saved_count;   // restore original scene
 }
 
-/*
-** TODO (akivam): once render/window.c defines destroy_window(), call it
-** right after mlx_loop() returns and declare it in render.h:
-**
-**     mlx_loop(window.mlx);
-**     destroy_window(&window);
-**
-** ESC and the close button already end the loop via events/events.c, so
-** mlx_loop() does return - but nothing frees the MLX resources yet.
-** Measured with ASan: 1456 bytes leak in 5 allocations without it,
-** including the 136-byte block mlx_init() allocates.
-*/
-int	main(int argc, char **argv)
+int	main(int argc, char *argv[])
 {
 	t_scene		scene;
 	t_window	window;
@@ -323,5 +311,7 @@ int	main(int argc, char **argv)
 	render_scene(&window, &scene);
 	mlx_put_image_to_window(window.mlx, window.win, window.img, 0, 0);
 	mlx_loop(window.mlx);
+	mlx_loop(window.mlx);
+	destroy_window(&window);
 	return (0);
 }

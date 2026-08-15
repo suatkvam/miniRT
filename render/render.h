@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 20:46:13 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/07 18:48:12 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 18:52:23 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,8 @@ void		put_pixel(t_window *window, int x, int y, t_color color);
 
 /*render loop*/
 void		render_scene(t_window *window, t_scene *scene);
+
+/*close and free MLX resources*/
+void		destroy_window(t_window *window);
 
 #endif

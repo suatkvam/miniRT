@@ -21,10 +21,8 @@ MATH_LIB = $(MATH_DIR)/libmath3d.a
 MATH_FLAGS = -L$(MATH_DIR) -lmath3d
 
 CC = cc
-# MiniLibX predates C23, where "int (*)()" changed meaning from "any
-# signature" to "int (*)(void)". Pinning gnu17 keeps its hook prototypes
-# usable without casts and lets the library itself compile.
-CFLAGS = -Wall -Wextra -Werror -std=gnu17
+
+CFLAGS = -Wall -Wextra -Werror
 INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./mlx \
                 -I./math -I./engine -I./render -I./lexer -I./parser -I./events
 CFLAGS += $(INCLUDE_FLAGS)
