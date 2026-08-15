@@ -6,12 +6,13 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 20:06:39 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/07 18:57:17 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:53:53 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mlx/mlx.h"
 #include "render.h"
+#include "libft.h"
 
 /*
 ** Initializes MLX: opens a connection, creates a window, and creates
@@ -23,8 +24,23 @@ t_window	init_window(void)
 	t_window	window;
 
 	window.mlx = mlx_init();
+	if (!window.mlx)
+	{
+		ft_err_printf("Error\nmlx_init failed\n");
+		exit(1);
+	}
 	window.win = mlx_new_window(window.mlx, WIDTH, HEIGHT, "miniRT");
+	if (!window.win)
+	{
+		ft_err_printf("Error\nmlx_new_window failed\n");
+		exit(1);
+	}
 	window.img = mlx_new_image(window.mlx, WIDTH, HEIGHT);
+	if (!window.img)
+	{
+		ft_err_printf("Error\nmlx_new_image failed\n");
+		exit(1);
+	}
 	window.addr = mlx_get_data_addr(window.img, &window.bit_per_px,
 			&window.line_length, &window.endian);
 	return (window);
