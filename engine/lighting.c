@@ -6,11 +6,27 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 10:23:44 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/03 17:54:25 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:16:51 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "engine.h"
+
+/*
+** Clamps each color channel to the valid [0, 255] range,
+** preventing overflow when ambient + diffuse contributions
+** from multiple lights add up past white.
+*/
+static t_color	clamp_color(t_color color)
+{
+	if (color.r > 255)
+		color.r = 255;
+	if (color.g > 255)
+		color.g = 255;
+	if (color.b > 255)
+		color.b = 255;
+	return (color);
+}
 
 /*
 ** Computes the total lighting at a hit point: the scene's ambient
@@ -36,21 +52,5 @@ t_color	calc_lighting(t_hit hit, t_scene *scene)
 		}
 		i++;
 	}
-	return (result);
-}
-
-/*
-** Clamps each color channel to the valid [0, 255] range,
-** preventing overflow when ambient + diffuse contributions
-** from multiple lights add up past white.
-*/
-t_color	clam_color(t_color color)
-{
-	if (color.r > 255)
-		color.r = 255;
-	if (color.g > 255)
-		color.g = 255;
-	if (color.b > 255)
-		color.b = 255;
-	return (color);
+	return (clamp_color(result));
 }

@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 18:59:20 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/01 19:01:06 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:17:29 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,14 @@ static float	calc_discriminant(t_3D_vec dir_perp, t_3D_vec orgin_perp,
 ** Returns FALSE if no real root exists (discriminant < 0)
 ** or if the intersection lies behind the ray origin (t < 0).
 */
-t_bool	solve_t(t_3D_vec dir_perp, t_3D_vec orgin_perp, float radius,
-		float *t)
+t_bool	solve_t(t_3D_vec dir_perp, t_3D_vec orgin_perp, float radius, float *t)
 {
 	t_quadratic	q;
 	float		discriminant;
 
 	discriminant = calc_discriminant(dir_perp, orgin_perp, radius, &q);
+	if (fabsf(q.a) < EPSILON)
+		return (FALSE);
 	if (discriminant < 0)
 		return (FALSE);
 	*t = (-q.b - sqrtf(discriminant)) / (2 * q.a);

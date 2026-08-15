@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/03 17:53:45 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:16:43 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,8 +114,6 @@ t_color				calc_ambient(t_hit hit, t_ambient ambient);
 t_color				calc_diffuse(t_hit hit, t_light light);
 
 t_color				calc_lighting(t_hit hit, t_scene *scene);
-
-t_color				clam_color(t_color color);
 
 /*shadow*/
 t_bool				is_in_shadow(t_hit hit, t_light light, t_scene *scene);

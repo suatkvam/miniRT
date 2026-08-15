@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:52:51 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/01 21:01:35 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:20:55 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ t_bool	intersect_cylinder(t_ray ray, t_cylinder cylinder, t_hit *hit)
 	t_cap_hit	cap;
 	t_bool		has_side;
 
+	if (cylinder.diameter <= 0.0f || cylinder.height <= 0.0f)
+		return (FALSE);
 	orgin_perp = get_perpendicular(vec3_sub(ray.origin, cylinder.center),
 			cylinder.axis);
 	dir_perp = get_perpendicular(ray.dir, cylinder.axis);

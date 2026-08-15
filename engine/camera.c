@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 18:58:40 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/30 19:28:25 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:22:12 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_camera_vectors	get_camera_vec(t_3D_vec dir)
 	t_camera_vectors	camera_vec;
 	t_3D_vec			world_up;
 
-	if (fabsf(dir.y) == 1.0f)
+	if (fabsf(dir.y) == 0.999f)
 		world_up = (t_3D_vec){1.0f, 0.0f, 0.0f};
 	else
 		world_up = (t_3D_vec){0.0f, 1.0f, 0.0f};
@@ -43,12 +43,27 @@ t_camera_vectors	get_camera_vec(t_3D_vec dir)
 }
 
 /*
+** Clamps FOV to a safe range, avoiding degenerate viewport geometry:
+** near 0 collapses all rays to a point, near/at 180 makes tan()
+** approach infinity (undefined at exactly 90° half-angle).
+*/
+static float	clamp_fov(float fov)
+{
+	if (fov < 1.0f)
+		return (1.0f);
+	if (fov > 179.0f)
+		return (179.0f);
+	return (fov);
+}
+
+/*
 ** Computes the viewport's full height at a distance of 1 unit
 ** from the camera, based on the horizontal FOV (in degrees).
 ** viewport_height = 2 * tan(fov_in_radians / 2)
 */
 float	get_viewport_height(float fov)
 {
+	fov = clamp_fov(fov);
 	return (2 * tanf(deg_to_rad(fov) / 2));
 }
 

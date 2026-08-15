@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 21:36:41 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/30 21:50:51 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:20:35 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ t_bool	intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit)
 	float	discriminant;
 	float	t;
 
+	if (sphere.diameter <= 0.0f)
+		return (FALSE);
 	discriminant = calc_discriminant(ray, sphere, &a, &b);
 	if (discriminant < 0)
 		return (FALSE);

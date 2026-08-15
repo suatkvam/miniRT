@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 15:02:27 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/03 17:54:20 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/15 19:11:07 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_bool	is_in_shadow(t_hit hit, t_light light, t_scene *scene)
 
 	shadow_orig = vec3_add(hit.point, vec3_mul(hit.normal, EPSILON));
 	light_dir = vec3_normalize(vec3_sub(light.pos, shadow_orig));
-	light_dis = vec3_length(vec3_sub(light.pos, light_dir));
+	light_dis = vec3_length(vec3_sub(light.pos, shadow_orig));
 	shadow_ray = init_ray(shadow_orig, light_dir);
 	if ((intersect_scene(shadow_ray, scene, &shadow_hit) == TRUE)
 		&& shadow_hit.t < light_dis)
