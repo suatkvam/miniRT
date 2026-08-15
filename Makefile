@@ -21,12 +21,24 @@ MATH_LIB = $(MATH_DIR)/libmath3d.a
 MATH_FLAGS = -L$(MATH_DIR) -lmath3d
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+# MiniLibX predates C23, where "int (*)()" changed meaning from "any
+# signature" to "int (*)(void)". Pinning gnu17 keeps its hook prototypes
+# usable without casts and lets the library itself compile.
+CFLAGS = -Wall -Wextra -Werror -std=gnu17
 INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./mlx \
-                -I./math -I./engine -I./render
+                -I./math -I./engine -I./render -I./lexer -I./parser -I./events
 CFLAGS += $(INCLUDE_FLAGS)
 
 RM = rm -f
+
+LEXER_SRCS		=	lexer.c \
+					tokenize.c
+
+PARSER_SRCS		=	parser.c \
+					dispatch.c \
+					parse_scene.c \
+					parse_objects.c \
+					parse_utils.c
 
 ENGINE_SRCS		=	camera.c \
 					engine.c \
@@ -47,9 +59,14 @@ ENGINE_SRCS		=	camera.c \
 RENDER_SRCS		=	render.c \
 					window.c
 
+EVENTS_SRCS		=	events.c
+
 SRCS =	main.c \
+		$(addprefix lexer/, $(LEXER_SRCS)) \
+		$(addprefix parser/, $(PARSER_SRCS)) \
 		$(addprefix engine/, $(ENGINE_SRCS)) \
-		$(addprefix render/, $(RENDER_SRCS))
+		$(addprefix render/, $(RENDER_SRCS)) \
+		$(addprefix events/, $(EVENTS_SRCS))
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
@@ -70,7 +87,8 @@ BONUS_SRCS =	main.c \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
 				$(filter-out render/render.c, \
 					$(addprefix render/, $(RENDER_SRCS))) \
-				$(addprefix render/, $(BONUS_RENDER_SRCS))
+				$(addprefix render/, $(BONUS_RENDER_SRCS)) \
+				$(addprefix events/, $(EVENTS_SRCS))
 
 BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
@@ -125,7 +143,7 @@ $(MLX_LIB):
 		fi; \
 	fi
 	@echo "Building MiniLibX..."
-	@make -s -C $(MLX_DIR)
+	@make -s -C $(MLX_DIR) CC="$(CC) -std=gnu17"
 
 clean:
 	@if [ -d "$(LIBFT_DIR)" ]; then make -s -C $(LIBFT_DIR) clean; fi

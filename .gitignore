@@ -58,6 +58,12 @@ dkms.conf
 *.CLAUDE.md
 minirt.*
 
+# Project binary (no extension, so the patterns above miss it)
+miniRT
+
+# MiniLibX is downloaded by the Makefile, not vendored
+mlx/
+
 *.aux
 *.fdb_latexmk
 *.fls
