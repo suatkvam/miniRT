@@ -6,7 +6,7 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 00:52:15 by harici            #+#    #+#             */
-/*   Updated: 2026/08/15 00:55:25 by harici           ###   ########.fr       */
+/*   Updated: 2026/08/15 23:14:30 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@
 # define KEY_PRESS_MASK 1
 # define DESTROY_NOTIFY 17
 # define DEFAULT_MASK 0
+# define EXPOSE 12
+# define EXPOSE_MASK 32768
 
 void	setup_hooks(t_window *window);
 
