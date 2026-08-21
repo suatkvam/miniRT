@@ -3,17 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   events_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:55:03 by harici            #+#    #+#             */
-/*   Updated: 2026/08/15 20:57:29 by harici           ###   ########.fr       */
+/*   Updated: 2026/08/21 21:10:07 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EVENTS_BONUS_H
 # define EVENTS_BONUS_H
 
-# include "render.h"
+# include "../mlx/mlx.h"
+# include "render_bonus.h"
 
 /*X11 keysym*/
 # define KEY_ESC 65307
@@ -32,7 +33,6 @@
 # define DESTROY_NOTIFY 17
 # define DEFAULT_MASK 0
 
-
-void	setup_hooks(t_window *window);
+void	setup_hooks_bonus(t_window_data *data);
 
 #endif

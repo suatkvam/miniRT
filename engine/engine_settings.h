@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/31 22:04:33 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/21 20:45:16 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,9 @@
 # endif
 
 # define EPSILON 0.0001f
+
+# ifndef MOVE_SPEED
+#  define MOVE_SPEED 0.5f
+# endif
 
 #endif

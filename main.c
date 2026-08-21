@@ -311,7 +311,6 @@ int	main(int argc, char *argv[])
 	render_scene(&window, &scene);
 	mlx_put_image_to_window(window.mlx, window.win, window.img, 0, 0);
 	mlx_loop(window.mlx);
-	mlx_loop(window.mlx);
 	destroy_window(&window);
 	return (0);
 }
