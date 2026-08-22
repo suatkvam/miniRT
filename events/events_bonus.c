@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:46:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/21 21:10:21 by akivam           ###   ########.fr       */
+/*   Updated: 2026/08/21 21:15:10 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,25 @@ static int	key_press_bonus(int keycode, t_window_data *data)
 	return (0);
 }
 
-static int	close_hook_bonus(t_window_data *data);
+/*
+** Fires when the window manager's close button is used, ending the
+** event loop so teardown happens on the normal path.
+*/
+static int	close_hook_bonus(t_window_data *data)
+{
+	mlx_loop_end(data->window->mlx);
+	return (0);
+}
 
 /*
 ** Registers bonus event hooks: key presses (movement + quit) and the
 ** window-close button. Must be called after the window exists and
 ** before mlx_loop().
 */
-
-void		setup_hooks_bonus(t_window_data *data);
+void	setup_hooks_bonus(t_window_data *data)
+{
+	mlx_hook(data->window->win, KEY_PRESS, KEY_PRESS_MASK,
+			key_press_bonus, data);
+	mlx_hook(data->window->win, DESTROY_NOTIFY, DEFAULT_MASK,
+			close_hook_bonus, data);
+}

@@ -70,23 +70,23 @@ OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 						parse_objects_bonus.c
-BONUS_ENGINE_SRCS	=	intersect_bonus.c \
+BONUS_ENGINE_SRCS	=	camera_bonus.c \
+						intersect_bonus.c \
 						lighting_bonus.c \
 						texture_bonus.c
 BONUS_RENDER_SRCS	=	thread_bonus.c
+BONUS_EVENTS_SRCS	=	events_bonus.c
 
-BONUS_SRCS =	main.c \
+BONUS_SRCS =	main_bonus.c \
 				$(addprefix lexer/, $(LEXER_SRCS)) \
 				$(filter-out parser/dispatch.c parser/parse_objects.c, \
 					$(addprefix parser/, $(PARSER_SRCS))) \
 				$(addprefix parser/, $(BONUS_PARSER_SRCS)) \
-				$(filter-out engine/intersect.c engine/lighting.c, \
-					$(addprefix engine/, $(ENGINE_SRCS))) \
+				$(addprefix engine/, $(ENGINE_SRCS)) \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
-				$(filter-out render/render.c, \
-					$(addprefix render/, $(RENDER_SRCS))) \
+				$(addprefix render/, $(RENDER_SRCS)) \
 				$(addprefix render/, $(BONUS_RENDER_SRCS)) \
-				$(addprefix events/, $(EVENTS_SRCS))
+				$(addprefix events/, $(BONUS_EVENTS_SRCS))
 
 BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
