@@ -14,11 +14,11 @@
 # define ENGINE_SETTINGS_H
 
 # ifndef WIDTH
-#  define WIDTH 800
+#  define WIDTH 1280
 # endif
 
 # ifndef HEIGHT
-#  define HEIGHT 600
+#  define HEIGHT 720
 # endif
 
 # define EPSILON 0.0001f
