@@ -22,7 +22,11 @@ MATH_FLAGS = -L$(MATH_DIR) -lmath3d
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror
+# Do not drop -std=gnu17. MiniLibX predates C23, where "int (*)()" changed
+# meaning from "any signature" to "int (*)(void)". Without it every
+# mlx_hook() call fails under -Werror and the build breaks. Removing this
+# has already broken the build twice.
+CFLAGS = -Wall -Wextra -Werror -std=gnu17
 INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./mlx \
                 -I./math -I./engine -I./render -I./lexer -I./parser -I./events
 CFLAGS += $(INCLUDE_FLAGS)
