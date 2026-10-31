@@ -64,6 +64,8 @@ miniRT
 # MiniLibX is downloaded by the Makefile, not vendored
 mlx/
 
+*tgz
+
 *.aux
 *.fdb_latexmk
 *.fls
