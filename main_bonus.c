@@ -22,20 +22,25 @@
 
 static void	fill_scene(t_scene *scene)
 {
-	scene->ambient.ratio = 0.2f;
+	scene->ambient.ratio = 0.1f;
 	scene->ambient.color = (t_color){255, 255, 255};
 	scene->camera.pos = (t_3D_vec){0.0f, 0.0f, -5.0f};
 	scene->camera.dir = vec3_normalize((t_3D_vec){0.0f, 0.0f, 1.0f});
 	scene->camera.fov = 70.0f;
-	scene->light_count = 1;
-	scene->light[0].pos = (t_3D_vec){5.0f, 5.0f, -5.0f};
-	scene->light[0].brightness = 0.8f;
-	scene->light[0].color = (t_color){255, 255, 255};
+	scene->light_count = 2;
+	scene->light[0].pos = (t_3D_vec){-5.0f, 5.0f, -5.0f};
+	scene->light[0].brightness = 0.7f;
+	scene->light[0].color = (t_color){255, 0, 0};
+	scene->light[1].pos = (t_3D_vec){5.0f, 5.0f, -5.0f};
+	scene->light[1].brightness = 0.7f;
+	scene->light[1].color = (t_color){0, 0, 255};
+	scene->objects[1].checker = 1;
+	scene->objects[1].checker_color = (t_color){255, 255, 255};
 	scene->obj_count = 3;
 	scene->objects[0].type = OBJ_SPHERE;
 	scene->objects[0].shape.sphere.center = (t_3D_vec){0.0f, 0.0f, 0.0f};
 	scene->objects[0].shape.sphere.diameter = 2.0f;
-	scene->objects[0].shape.sphere.color = (t_color){255, 0, 0};
+	scene->objects[0].shape.sphere.color = (t_color){255, 255, 255};
 	scene->objects[1].type = OBJ_PLANE;
 	scene->objects[1].shape.plane.point = (t_3D_vec){0.0f, -2.0f, 0.0f};
 	scene->objects[1].shape.plane.normal = (t_3D_vec){0.0f, 1.0f, 0.0f};

@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 16:57:50 by akivam           ###   ########.fr       */
+/*   Updated: 2026/10/31 19:25:30 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,10 @@
 
 # ifndef SPECULAR_STRENGTH
 #  define SPECULAR_STRENGTH 0.5f
+# endif
+
+# ifndef CHECKER_SIZE
+#  define CHECKER_SIZE 1.0f
 # endif
 
 #endif

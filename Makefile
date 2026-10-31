@@ -76,6 +76,7 @@ OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 						parse_objects_bonus.c
 BONUS_ENGINE_SRCS	=	camera_bonus.c \
+						checker_bonus.c \
 						intersect_bonus.c \
 						lighting_bonus.c \
 						specular_lighting_bonus.c \
@@ -88,7 +89,7 @@ BONUS_SRCS =	main_bonus.c \
 				$(filter-out parser/dispatch.c parser/parse_objects.c, \
 					$(addprefix parser/, $(PARSER_SRCS))) \
 				$(addprefix parser/, $(BONUS_PARSER_SRCS)) \
-				$(filter-out engine/lighting.c, \
+				$(filter-out engine/lighting.c engine/intersect.c, \
 					$(addprefix engine/, $(ENGINE_SRCS))) \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
 				$(addprefix render/, $(RENDER_SRCS)) \

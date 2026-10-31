@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/02 15:03:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/07/28 20:29:13 by akivam           ###   ########.fr       */
+/*   Updated: 2026/10/31 19:25:05 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@
 
 /*shared data types for miniRT- used by both parser and engine*/
 # include "math3d.h"
-
-/*Settings*/
 
 /*RGB color values in range [0-255]*/
 typedef struct s_color
@@ -113,6 +111,8 @@ typedef struct s_object
 {
 	t_obj_type	type;
 	t_shape		shape;
+	t_color		checker_color;
+	int			checker;
 }	t_object;
 
 /*Full scene - all parsed data*/
