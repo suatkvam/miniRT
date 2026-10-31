@@ -85,11 +85,10 @@ BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						intersect_bonus.c \
 						lighting_bonus.c \
 						specular_lighting_bonus.c \
-						texture_bonus.c
-# Dosyaları oluşturdukça aç (üstteki satırın sonuna " \" ekle):
-#						quadric_bonus.c \
-#						intersect_cone_bonus.c \
-#						wrap_quadrics_bonus.c
+						texture_bonus.c \
+						quadric_bonus.c \
+						quadric_shapes_bonus.c \
+						wrap_quadrics_bonus.c
 BONUS_RENDER_SRCS	=	thread_bonus.c
 BONUS_EVENTS_SRCS	=	events_bonus.c
 

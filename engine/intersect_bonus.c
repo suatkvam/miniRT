@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 19:18:25 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 21:12:42 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 01:56:55 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,10 @@ static t_intersect_func	get_intersect_func(t_obj_type type)
 	static t_intersect_func	obj_wrap[OBJ_COUNT] = {
 		wrap_sphere,
 		wrap_cylinder,
-		wrap_plane
+		wrap_plane,
+		wrap_cone,
+		wrap_hyperboloid,
+		wrap_paraboloid
 	};
 
 	return (obj_wrap[type]);
