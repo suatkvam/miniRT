@@ -1,6 +1,7 @@
 NAME = miniRT
 
 OBJ_DIR = obj
+BONUS_OBJ_DIR = obj_bonus
 
 LIBFT_DIR = lib/libft
 MLX_DIR = mlx
@@ -32,6 +33,10 @@ INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./mlx \
 CFLAGS += $(INCLUDE_FLAGS)
 
 RM = rm -f
+
+# Bonus objects are built with the bonus type header forced in first.
+# types_bonus.h defines TYPES_H, so the regular types.h is skipped.
+BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread
 
 LEXER_SRCS		=	lexer.c \
 					tokenize.c
@@ -81,6 +86,10 @@ BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						lighting_bonus.c \
 						specular_lighting_bonus.c \
 						texture_bonus.c
+# Dosyaları oluşturdukça aç (üstteki satırın sonuna " \" ekle):
+#						quadric_bonus.c \
+#						intersect_cone_bonus.c \
+#						wrap_quadrics_bonus.c
 BONUS_RENDER_SRCS	=	thread_bonus.c
 BONUS_EVENTS_SRCS	=	events_bonus.c
 
@@ -96,7 +105,7 @@ BONUS_SRCS =	main_bonus.c \
 				$(addprefix render/, $(BONUS_RENDER_SRCS)) \
 				$(addprefix events/, $(BONUS_EVENTS_SRCS))
 
-BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
+BONUS_OBJS = $(addprefix $(BONUS_OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
 all: $(NAME)
 
@@ -114,6 +123,11 @@ $(OBJ_DIR)/%.o: %.c $(LIBFT_LIB) $(GC_LIB) $(MATH_LIB) $(MLX_LIB)
 	@mkdir -p $(@D)
 	@echo "Compiling $<..."
 	@$(CC) $(CFLAGS) -c $< -o $@
+
+$(BONUS_OBJ_DIR)/%.o: %.c $(LIBFT_LIB) $(GC_LIB) $(MATH_LIB) $(MLX_LIB)
+	@mkdir -p $(@D)
+	@echo "Compiling (bonus) $<..."
+	@$(CC) $(BONUS_CFLAGS) -c $< -o $@
 
 $(LIBFT_LIB):
 	@echo "Building libft..."
@@ -156,7 +170,7 @@ clean:
 	@if [ -d "$(GC_DIR)" ]; then make -s -C $(GC_DIR) clean; fi
 	@if [ -d "$(MLX_DIR)" ]; then make -s -C $(MLX_DIR) clean; fi
 	@if [ -d "$(MATH_DIR)" ]; then make -s -C $(MATH_DIR) clean; fi
-	@$(RM) -r $(OBJ_DIR)
+	@$(RM) -r $(OBJ_DIR) $(BONUS_OBJ_DIR)
 	@echo "Cleaned object files."
 
 fclean: clean

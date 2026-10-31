@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 19:18:25 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 19:33:16 by akivam           ###   ########.fr       */
+/*   Updated: 2026/10/31 21:12:42 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static t_bool	wrap_cylinder(t_ray ray, t_object object, t_hit *hit)
 */
 static t_intersect_func	get_intersect_func(t_obj_type type)
 {
-	static t_intersect_func	obj_wrap[3] = {
+	static t_intersect_func	obj_wrap[OBJ_COUNT] = {
 		wrap_sphere,
 		wrap_cylinder,
 		wrap_plane
