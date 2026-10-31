@@ -141,19 +141,23 @@ $(MATH_LIB):
 	@make -s -C $(MATH_DIR)
 
 $(MLX_LIB):
-	@if [ ! -d "$(MLX_DIR)" ]; then \
-		echo "MiniLibX not found. Trying to download..."; \
-		if curl -sL "$(MLX_CDN_URL)" -o minilibx-linux.tgz 2>/dev/null || \
-		   wget -q "$(MLX_CDN_URL)" -O minilibx-linux.tgz 2>/dev/null; then \
-			echo "Download succeeded. Extracting..."; \
-			mkdir -p $(MLX_DIR); \
-			tar -xzf minilibx-linux.tgz -C $(MLX_DIR) --strip-components=1; \
+	@if [ ! -f "$(MLX_DIR)/Makefile" ]; then \
+		if [ ! -f minilibx-linux.tgz ]; then \
+			echo "MiniLibX not found. Trying to download..."; \
+			curl -fsSL "$(MLX_CDN_URL)" -o minilibx-linux.tgz 2>/dev/null || \
+			wget -q "$(MLX_CDN_URL)" -O minilibx-linux.tgz 2>/dev/null || \
 			$(RM) minilibx-linux.tgz; \
-			echo "Extraction succeeded."; \
-		else \
+		fi; \
+		if [ -f minilibx-linux.tgz ] && gzip -t minilibx-linux.tgz 2>/dev/null; then \
+			mkdir -p $(MLX_DIR); \
+			tar -xzf minilibx-linux.tgz -C $(MLX_DIR) --strip-components=1 \
+				&& $(RM) minilibx-linux.tgz && echo "Extraction succeeded."; \
+		fi; \
+		if [ ! -f "$(MLX_DIR)/Makefile" ]; then \
+			$(RM) minilibx-linux.tgz; \
+			$(RM) -r $(MLX_DIR); \
 			echo ""; \
-			echo "\033[31mDownload failed.\033[0m"; \
-			echo ""; \
+			echo "\033[31mMiniLibX download failed.\033[0m"; \
 			echo "Please download manually:"; \
 			echo "  $(MLX_CDN_URL)"; \
 			echo "Place minilibx-linux.tgz in this directory and run make again."; \
@@ -167,7 +171,7 @@ $(MLX_LIB):
 clean:
 	@if [ -d "$(LIBFT_DIR)" ]; then make -s -C $(LIBFT_DIR) clean; fi
 	@if [ -d "$(GC_DIR)" ]; then make -s -C $(GC_DIR) clean; fi
-	@if [ -d "$(MLX_DIR)" ]; then make -s -C $(MLX_DIR) clean; fi
+	@if [ -f "$(MLX_DIR)/Makefile" ]; then make -s -C $(MLX_DIR) clean; fi
 	@if [ -d "$(MATH_DIR)" ]; then make -s -C $(MATH_DIR) clean; fi
 	@$(RM) -r $(OBJ_DIR) $(BONUS_OBJ_DIR)
 	@echo "Cleaned object files."
