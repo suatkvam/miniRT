@@ -6,7 +6,7 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 01:05:41 by harici            #+#    #+#             */
-/*   Updated: 2026/08/15 01:10:46 by harici           ###   ########.fr       */
+/*   Updated: 2026/10/31 04:31:09 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,13 +50,14 @@ static int	has_rt_extension(char *filename)
 ** pass every other check and only fail later, deep in the lexer. A
 ** one-byte read settles it: it returns -1 on a directory. An empty
 ** regular file reads 0, which is fine here; the parser reports that.
+** O_NONBLOCK keeps open() from hanging on a FIFO with no writer.
 */
 static int	is_readable_file(char *path)
 {
 	int		fd;
 	char	probe;
 
-	fd = open(path, O_RDONLY);
+	fd = open(path, O_RDONLY | O_NONBLOCK);
 	if (fd < 0)
 		return (0);
 	if (read(fd, &probe, 1) < 0)
