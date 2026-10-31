@@ -78,6 +78,7 @@ BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						intersect_bonus.c \
 						lighting_bonus.c \
+						specular_lighting_bonus.c \
 						texture_bonus.c
 BONUS_RENDER_SRCS	=	thread_bonus.c
 BONUS_EVENTS_SRCS	=	events_bonus.c
@@ -87,7 +88,8 @@ BONUS_SRCS =	main_bonus.c \
 				$(filter-out parser/dispatch.c parser/parse_objects.c, \
 					$(addprefix parser/, $(PARSER_SRCS))) \
 				$(addprefix parser/, $(BONUS_PARSER_SRCS)) \
-				$(addprefix engine/, $(ENGINE_SRCS)) \
+				$(filter-out engine/lighting.c, \
+					$(addprefix engine/, $(ENGINE_SRCS))) \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
 				$(addprefix render/, $(RENDER_SRCS)) \
 				$(addprefix render/, $(BONUS_RENDER_SRCS)) \

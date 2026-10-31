@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/21 20:45:16 by akivam           ###   ########.fr       */
+/*   Updated: 2026/10/31 16:57:50 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,14 @@
 
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.5f
+# endif
+
+# ifndef SHININESS
+#  define SHININESS 32.0f
+# endif
+
+# ifndef SPECULAR_STRENGTH
+#  define SPECULAR_STRENGTH 0.5f
 # endif
 
 #endif
