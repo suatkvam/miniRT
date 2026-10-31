@@ -6,7 +6,7 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 01:09:11 by harici            #+#    #+#             */
-/*   Updated: 2026/10/31 04:41:27 by harici           ###   ########.fr       */
+/*   Updated: 2026/10/31 04:41:58 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,11 @@ int	parse_fail(t_parser *p, const char *message);
 int	parse_ambient(t_parser *p, t_line *line);
 int	parse_camera(t_parser *p, t_line *line);
 int	parse_light(t_parser *p, t_line *line);
+
+/*parse_objects*/
+int	parse_sphere(t_parser *p, t_line *line);
+int	parse_plane(t_parser *p, t_line *line);
+int	parse_cylinder(t_parser *p, t_line *line);
 
 /*parse_utils*/
 int	validate_input(int argc, char **argv);
