@@ -6,7 +6,7 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 01:05:41 by harici            #+#    #+#             */
-/*   Updated: 2026/08/15 01:10:46 by harici           ###   ########.fr       */
+/*   Updated: 2026/10/31 04:41:01 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,13 +50,14 @@ static int	has_rt_extension(char *filename)
 ** pass every other check and only fail later, deep in the lexer. A
 ** one-byte read settles it: it returns -1 on a directory. An empty
 ** regular file reads 0, which is fine here; the parser reports that.
+** O_NONBLOCK keeps open() from hanging on a FIFO with no writer.
 */
 static int	is_readable_file(char *path)
 {
 	int		fd;
 	char	probe;
 
-	fd = open(path, O_RDONLY);
+	fd = open(path, O_RDONLY | O_NONBLOCK);
 	if (fd < 0)
 		return (0);
 	if (read(fd, &probe, 1) < 0)
@@ -80,5 +81,24 @@ int	validate_input(int argc, char **argv)
 	if (!is_readable_file(argv[1]))
 		return (ft_err_printf("Error\nCannot open scene file: %s\n",
 				argv[1]), 0);
+	return (1);
+}
+
+/*
+** Orientation vectors need every component in [-1, 1] and a non-zero
+** length. The engine takes plane normals and cylinder axes as unit
+** vectors without normalizing them, so the vector is normalized here
+** rather than rejecting a file that writes 0,1,1 for 0,0.707,0.707.
+*/
+int	parse_direction(const char *s, t_3D_vec *dir)
+{
+	if (!parse_vec3(s, dir))
+		return (0);
+	if (dir->x < -1 || dir->x > 1 || dir->y < -1 || dir->y > 1
+		|| dir->z < -1 || dir->z > 1)
+		return (0);
+	if (vec3_length(*dir) < 1e-6f)
+		return (0);
+	*dir = vec3_normalize(*dir);
 	return (1);
 }

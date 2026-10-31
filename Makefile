@@ -40,7 +40,8 @@ PARSER_SRCS		=	parser.c \
 					dispatch.c \
 					parse_scene.c \
 					parse_objects.c \
-					parse_utils.c
+					parse_utils.c \
+					parse_values.c
 
 ENGINE_SRCS		=	camera.c \
 					engine.c \
