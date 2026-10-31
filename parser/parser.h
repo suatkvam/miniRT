@@ -6,7 +6,7 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 01:09:11 by harici            #+#    #+#             */
-/*   Updated: 2026/10/31 04:42:22 by harici           ###   ########.fr       */
+/*   Updated: 2026/10/31 04:42:48 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ typedef struct s_element
 int	dispatch_line(t_parser *p, t_line *line);
 
 /*parser*/
+int	parse_scene_file(const char *path, t_scene *scene);
 int	parse_fail(t_parser *p, const char *message);
 
 /*parse_scene*/
