@@ -6,7 +6,7 @@
 /*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 01:09:11 by harici            #+#    #+#             */
-/*   Updated: 2026/10/31 04:41:58 by harici           ###   ########.fr       */
+/*   Updated: 2026/10/31 04:42:22 by harici           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,18 @@ typedef struct s_parser
 	int			has_ambient;
 	int			has_camera;
 }				t_parser;
+
+typedef int		(*t_parse_fn)(t_parser *p, t_line *line);
+
+/*One row of the dispatch table: a line's first token and its parser.*/
+typedef struct s_element
+{
+	const char	*id;
+	t_parse_fn	parse;
+}				t_element;
+
+/*dispatch*/
+int	dispatch_line(t_parser *p, t_line *line);
 
 /*parser*/
 int	parse_fail(t_parser *p, const char *message);
