@@ -6,12 +6,12 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 19:18:25 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 01:56:55 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 20:26:57 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "engine_bonus.h"
- 
+
 /*
 ** Wraps intersect_sphere so it matches the common t_intersect_func
 ** signature, extracting the sphere shape from the generic object.
@@ -46,14 +46,8 @@ static t_bool	wrap_cylinder(t_ray ray, t_object object, t_hit *hit)
 */
 static t_intersect_func	get_intersect_func(t_obj_type type)
 {
-	static t_intersect_func	obj_wrap[OBJ_COUNT] = {
-		wrap_sphere,
-		wrap_cylinder,
-		wrap_plane,
-		wrap_cone,
-		wrap_hyperboloid,
-		wrap_paraboloid
-	};
+	static t_intersect_func	obj_wrap[OBJ_COUNT] = {wrap_sphere, wrap_cylinder,
+		wrap_plane, wrap_cone, wrap_hyperboloid, wrap_paraboloid};
 
 	return (obj_wrap[type]);
 }
@@ -72,7 +66,7 @@ t_bool	intersect_scene(t_ray ray, t_scene *scene, t_hit *closest_hit)
 
 	i = 0;
 	found = FALSE;
-		while (i < scene->obj_count)
+	while (i < scene->obj_count)
 	{
 		func = get_intersect_func(scene->objects[i].type);
 		if (func(ray, scene->objects[i], &current_hit))
@@ -81,8 +75,7 @@ t_bool	intersect_scene(t_ray ray, t_scene *scene, t_hit *closest_hit)
 			{
 				if (scene->objects[i].checker)
 					current_hit.color = checker_color(current_hit.point,
-							current_hit.color,
-							scene->objects[i].checker_color);
+							current_hit.color, scene->objects[i].checker_color);
 				*closest_hit = current_hit;
 				found = TRUE;
 			}

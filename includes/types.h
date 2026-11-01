@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/02 15:03:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 19:25:05 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 20:30:31 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ typedef struct s_light
 }	t_light;
 
 /*Plane - a point on the plane, normal vector, RGB color*/
-//! kullanım: plane.point.x/y/z, plane.normal.x/y/z
 typedef struct s_plane
 {
 	t_3D_vec	point;
@@ -67,7 +66,6 @@ typedef struct s_plane
 /*Objects*/
 
 /*object type identifier for dispatch*/
-//!Kullanım: if(obj.type == OBJ_SPHERE) obj.shape.sphere
 typedef enum e_obj_type
 {
 	OBJ_SPHERE,
@@ -77,7 +75,6 @@ typedef enum e_obj_type
 }	t_obj_type;
 
 /*Sphare - center point, diameter, RGB color*/
-//! KUllanım: sphere.center.x, sphere.center.y, sphere.center.z
 typedef struct s_sphere
 {
 	t_3D_vec	center;
@@ -86,7 +83,6 @@ typedef struct s_sphere
 }	t_sphere;
 
 /*Cylinder - center point, axis directiın, diameter, height, RGB color*/
-//! KUllanım: cylinder.center.x/y/z, cylinder.axis.x/y/z,
 typedef struct s_cylinder
 {
 	t_3D_vec	center;
@@ -97,7 +93,6 @@ typedef struct s_cylinder
 }	t_cylinder;
 
 /*Union of all shape types - only one activate at a time*/
-//! Kullanım: obj.shape.sphere / obj.shape.cylinder / obj.shape.plane
 typedef union u_shape
 {
 	t_sphere	sphere;
@@ -106,7 +101,6 @@ typedef union u_shape
 }	t_shape;
 
 /*Generic object - type tag + shape data*/
-//! Kullanım: obj.typle ile hangisi aktif, obj.shape ile dataya eriş
 typedef struct s_object
 {
 	t_obj_type	type;
@@ -116,7 +110,6 @@ typedef struct s_object
 }	t_object;
 
 /*Full scene - all parsed data*/
-//! Kullanım: scene.ambient, scene.camera, scene.object[i], scene.lights[i]
 typedef struct s_scene
 {
 	t_ambient	ambient;

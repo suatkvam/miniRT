@@ -49,7 +49,6 @@ PARSER_SRCS		=	parser.c \
 					parse_values.c
 
 ENGINE_SRCS		=	camera.c \
-					engine.c \
 					generate_ray.c \
 					cylinder_normal.c \
 					intersect_sphere.c \

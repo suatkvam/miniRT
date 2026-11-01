@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 00:58:59 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 01:47:58 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 20:27:11 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ t_quadric	cone_to_quadric(t_cone cone)
 {
 	t_quadric	quadric;
 	float		k;
-	
+
 	k = (cone.diameter / 2.0f) / cone.height;
 	quadric.origin = cone.apex;
 	quadric.axis = vec3_normalize(cone.axis);
@@ -35,7 +35,7 @@ t_quadric	hyperboloid_to_quadric(t_hyperboloid hyperboloid)
 {
 	t_quadric	quadric;
 	float		r0;
-	
+
 	r0 = hyperboloid.diameter / 2.0f;
 	quadric.origin = hyperboloid.center;
 	quadric.axis = vec3_normalize(hyperboloid.axis);
@@ -45,7 +45,6 @@ t_quadric	hyperboloid_to_quadric(t_hyperboloid hyperboloid)
 	quadric.s_max = hyperboloid.height / 2.0f;
 	quadric.s_min = -quadric.s_max;
 	quadric.color = hyperboloid.color;
-
 	return (quadric);
 }
 
@@ -54,6 +53,7 @@ t_quadric	paraboloid_to_quadric(t_paraboloid paraboloid)
 {
 	t_quadric	quadric;
 	float		r;
+
 	r = paraboloid.diameter / 2.0f;
 	quadric.origin = paraboloid.vertex;
 	quadric.axis = vec3_normalize(paraboloid.axis);
@@ -63,5 +63,5 @@ t_quadric	paraboloid_to_quadric(t_paraboloid paraboloid)
 	quadric.s_min = 0.0f;
 	quadric.s_max = paraboloid.height;
 	quadric.color = paraboloid.color;
-	return(quadric);
+	return (quadric);
 }

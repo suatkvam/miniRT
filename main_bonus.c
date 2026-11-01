@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 21:18:27 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 19:43:16 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 20:31:29 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@
 #include "types.h"
 #include "mlx.h"
 #include "libft.h"
- 
+
 int	main(int argc, char *argv[])
 {
 	t_scene			scene;
 	t_window		window;
 	t_window_data	data;
- 
+
 	if (!validate_input(argc, argv))
 		return (1);
 	if (!parse_scene_file(argv[1], &scene))
@@ -41,4 +41,3 @@ int	main(int argc, char *argv[])
 	destroy_window(&window);
 	return (0);
 }
- 
