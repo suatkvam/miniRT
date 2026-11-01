@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 04:42:22 by harici            #+#    #+#             */
-/*   Updated: 2026/11/01 20:15:55 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 21:42:06 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ int	dispatch_line(t_parser *p, t_line *line)
 	static const t_element	table[] = {
 	{"A", parse_ambient}, {"C", parse_camera}, {"L", parse_light},
 	{"sp", parse_sphere}, {"pl", parse_plane}, {"cy", parse_cylinder},
-	{NULL, NULL}};
+	{"co", parse_cone}, {"hy", parse_hyperboloid},
+	{"pa", parse_paraboloid}, {NULL, NULL}};
 	int						i;
 
 	i = 0;

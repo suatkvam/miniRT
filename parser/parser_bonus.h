@@ -6,11 +6,11 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:09:11 by harici            #+#    #+#             */
-/*   Updated: 2026/11/01 20:33:57 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/01 21:38:39 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifdef PARSER_BONUS_H
+#ifndef PARSER_BONUS_H
 # define PARSER_BONUS_H
 
 # include "parser.h"
