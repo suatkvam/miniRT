@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_objects_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 04:42:22 by harici            #+#    #+#             */
-/*   Updated: 2026/10/31 04:42:22 by harici           ###   ########.fr       */
+/*   Updated: 2026/11/01 20:19:45 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "parser_bonus.h"
 
 /*
 ** The bonus build swaps this file in for parse_objects.c. It holds the
@@ -22,7 +22,7 @@
 ** full. obj_count is only bumped once the whole line has parsed, so a
 ** rejected line leaves no half-filled object behind.
 */
-static t_object	*next_object(t_parser *p, t_obj_type type)
+t_object	*next_object(t_parser *p, t_obj_type type)
 {
 	t_object	*obj;
 
