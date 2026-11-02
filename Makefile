@@ -191,4 +191,6 @@ distclean: fclean
 	@$(RM) -r $(MLX_DIR)
 	@echo "Removed MiniLibX directory."
 
+-include $(OBJS:.o=.d) $(BONUS_OBJS:.o=.d)
+
 .PHONY: all bonus clean fclean re distclean
