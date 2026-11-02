@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 19:25:30 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:01:37 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,10 @@
 
 # ifndef CHECKER_SIZE
 #  define CHECKER_SIZE 1.0f
+# endif
+
+# ifndef BUMP_FREQUENCY
+#  define BUMP_FREQUENCY 16.0f // org 8.0f
 # endif
 
 #endif

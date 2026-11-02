@@ -30,13 +30,13 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -std=gnu17
 INCLUDE_FLAGS = -I./includes -I./lib/libft -I./lib/garbage_collector -I./mlx \
                 -I./math -I./engine -I./render -I./lexer -I./parser -I./events
-CFLAGS += $(INCLUDE_FLAGS)
+CFLAGS += $(INCLUDE_FLAGS) -MMD -MP
 
 RM = rm -f
 
 # Bonus objects are built with the bonus type header forced in first.
 # types_bonus.h defines TYPES_H, so the regular types.h is skipped.
-BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread
+BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread -MMD -MP
 
 LEXER_SRCS		=	lexer.c \
 					tokenize.c

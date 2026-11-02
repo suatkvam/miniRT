@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:39:21 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 20:26:02 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:01:18 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,6 @@ t_bool			wrap_cone(t_ray ray, t_object obj, t_hit *hit);
 t_bool			wrap_hyperboloid(t_ray ray, t_object obj, t_hit *hit);
 t_bool			wrap_paraboloid(t_ray ray, t_object obj, t_hit *hit);
 
+/*bump map texture*/
+void			apply_texture(t_hit *hit, t_object *object);
 #endif

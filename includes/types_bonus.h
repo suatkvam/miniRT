@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/02 15:03:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 20:30:11 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 16:55:03 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,6 +145,7 @@ typedef struct s_object
 	t_shape		shape;
 	t_color		checker_color;
 	int			checker;
+	float		bump;
 }	t_object;
 
 /*Full scene - all parsed data*/
