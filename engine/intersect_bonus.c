@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 19:18:25 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 20:26:57 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:18:45 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,27 +60,26 @@ static t_intersect_func	get_intersect_func(t_obj_type type)
 t_bool	intersect_scene(t_ray ray, t_scene *scene, t_hit *closest_hit)
 {
 	int					i;
+	int					closest;
 	t_hit				current_hit;
 	t_intersect_func	func;
-	t_bool				found;
 
 	i = 0;
-	found = FALSE;
+	closest = -1;
 	while (i < scene->obj_count)
 	{
 		func = get_intersect_func(scene->objects[i].type);
 		if (func(ray, scene->objects[i], &current_hit))
 		{
-			if (!found || current_hit.t < closest_hit->t)
+			if (closest < 0 || current_hit.t < closest_hit->t)
 			{
-				if (scene->objects[i].checker)
-					current_hit.color = checker_color(current_hit.point,
-							current_hit.color, scene->objects[i].checker_color);
 				*closest_hit = current_hit;
-				found = TRUE;
+				closest = i;
 			}
 		}
 		i++;
 	}
-	return (found);
+	if (closest >= 0)
+		apply_texture(closest_hit, &scene->objects[closest]);
+	return (closest >= 0);
 }

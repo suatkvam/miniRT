@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:01:37 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:19:00 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@
 # endif
 
 # ifndef BUMP_FREQUENCY
-#  define BUMP_FREQUENCY 16.0f // org 8.0f
+#  define BUMP_FREQUENCY 8.0f
 # endif
 
 #endif
