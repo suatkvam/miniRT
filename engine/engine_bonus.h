@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:39:21 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:01:18 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:46:39 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,7 @@
 
 # include "types_bonus.h"
 # include "engine.h"
-
-# ifndef CHECKER_SIZE
-#  define CHECKER_SIZE 1.0f
-# endif
+# include "engine_settings_bonus.h"
 
 typedef struct s_quadratic_coefs
 {

@@ -36,7 +36,7 @@ RM = rm -f
 
 # Bonus objects are built with the bonus type header forced in first.
 # types_bonus.h defines TYPES_H, so the regular types.h is skipped.
-BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread -MMD -MP
+BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread
 
 LEXER_SRCS		=	lexer.c \
 					tokenize.c

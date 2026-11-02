@@ -6,12 +6,13 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:46:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 17:19:54 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:50:07 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mlx/mlx.h"
 #include "events_bonus.h"
+#include "engine_settings_bonus.h"
 
 /*
 ** Handles a single key press: ESC ends the loop, WASD moves the

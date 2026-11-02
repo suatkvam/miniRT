@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:19:00 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/02 18:43:39 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,25 +22,5 @@
 # endif
 
 # define EPSILON 0.0001f
-
-# ifndef MOVE_SPEED
-#  define MOVE_SPEED 0.5f
-# endif
-
-# ifndef SHININESS
-#  define SHININESS 32.0f
-# endif
-
-# ifndef SPECULAR_STRENGTH
-#  define SPECULAR_STRENGTH 0.5f
-# endif
-
-# ifndef CHECKER_SIZE
-#  define CHECKER_SIZE 1.0f
-# endif
-
-# ifndef BUMP_FREQUENCY
-#  define BUMP_FREQUENCY 8.0f
-# endif
 
 #endif
