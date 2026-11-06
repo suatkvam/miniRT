@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:43:34 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/06 18:23:14 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,31 @@
 /* Bump map: density of the bumps, the pattern repeats every 2*pi/f units */
 # ifndef BUMP_FREQUENCY
 #  define BUMP_FREQUENCY 8.0f
+# endif
+
+/* Camera speed in scene units per second (scaled by the frame time) */
+# ifndef MOVE_SPEED
+#  define MOVE_SPEED 4.0f
+# endif
+
+/* Block size of the low quality render: 2 casts a quarter of the rays */
+# ifndef LOW_QUALITY_STEP
+#  define LOW_QUALITY_STEP 2
+# endif
+
+/* Longest frame time (seconds) used for movement, avoids camera jumps */
+# ifndef MAX_FRAME_DT
+#  define MAX_FRAME_DT 0.1f
+# endif
+
+/* Sleep of an idle loop turn in microseconds */
+# ifndef IDLE_SLEEP_US
+#  define IDLE_SLEEP_US 1000
+# endif
+
+/* Color of the fps overlay text (0xRRGGBB) */
+# ifndef OVERLAY_COLOR
+#  define OVERLAY_COLOR 0xFFFFFF
 # endif
 
 #endif
