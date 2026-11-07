@@ -88,18 +88,24 @@ BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						quadrics_bonus.c \
 						quadric_shapes_bonus.c \
 						wrap_quadrics_bonus.c
-BONUS_RENDER_SRCS	=	thread_bonus.c
-BONUS_EVENTS_SRCS	=	events_bonus.c
+BONUS_RENDER_SRCS	=	thread_bonus.c \
+						render_bonus.c \
+						view_bonus.c \
+						help_bonus.c \
+						font_bonus.c
+BONUS_EVENTS_SRCS	=	events_bonus.c \
+						input_bonus.c \
+						loop_bonus.c
 BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 						parse_objects_bonus.c \
 						parse_quadrics_bonus.c
 BONUS_SRCS =	main_bonus.c \
 				$(addprefix lexer/, $(LEXER_SRCS)) \
 				$(filter-out parser/dispatch.c parser/parse_objects.c, \
-					$(addprefix parser/, $(PARSER_SRCS))) \
+				$(addprefix parser/, $(PARSER_SRCS))) \
 				$(addprefix parser/, $(BONUS_PARSER_SRCS)) \
 				$(filter-out engine/lighting.c engine/intersect.c, \
-					$(addprefix engine/, $(ENGINE_SRCS))) \
+				$(addprefix engine/, $(ENGINE_SRCS))) \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
 				$(addprefix render/, $(RENDER_SRCS)) \
 				$(addprefix render/, $(BONUS_RENDER_SRCS)) \

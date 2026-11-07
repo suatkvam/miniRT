@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 21:36:31 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/06 22:03:51 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/07 21:09:21 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,23 +58,34 @@ static char	*fps_text(t_window_data *data)
 
 
 /*
-** Writes the fps counter and the quality mode over the image. It has to
-** run after mlx_put_image_to_window, which would otherwise cover it.
+** Writes one line of overlay text at the given line number (20 pixels
+** apart). A NULL text is skipped, so a failed allocation draws nothing.
+*/
+void	draw_text(t_window_data *data, int line, char *text)
+{
+	if (!text)
+		return ;
+	mlx_string_put(data->window->mlx, data->window->win, OVERLAY_X + 1,
+		OVERLAY_LINE_HEIGHT * line + 1, 0x000000, text);
+	mlx_string_put(data->window->mlx, data->window->win, OVERLAY_X,
+		OVERLAY_LINE_HEIGHT * line, OVERLAY_COLOR, text);
+}
+
+/*
+** Writes the fps counter, the quality mode and the key help over the
+** image. It has to run after mlx_put_image_to_window, which would
+** otherwise cover it.
 */
 void	draw_overlay(t_window_data *data)
 {
 	static char	*quality_names[QUALITY_COUNT] = {"quality: full",
 		"quality: auto", "quality: low"};
-	char		*text;
 
 	if (!data->view.show_fps || !gc_scope_push(data->gc))
 		return ;
-	text = fps_text(data);
-	if (text)
-		mlx_string_put(data->window->mlx, data->window->win, 10, 20,
-			OVERLAY_COLOR, text);
+	draw_text(data, 1, fps_text(data));
+	draw_text(data, 2, quality_names[data->view.quality]);
+	draw_help(data);
 	gc_scope_pop(data->gc);
-	mlx_string_put(data->window->mlx, data->window->win, 10, 40,
-		OVERLAY_COLOR, quality_names[data->view.quality]);
 }
 

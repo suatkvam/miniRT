@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 20:46:49 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/06 21:33:47 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/07 19:32:36 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ static void	render_row(t_render_job *job, int y)
 ** spread over the whole screen and every job gets a similar load.
 */
 
-static void	render_rows(t_render_job *job)
+void	render_rows(t_render_job *job)
 {
 	int	y;
 

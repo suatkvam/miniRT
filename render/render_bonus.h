@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/06 22:03:19 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/07 21:10:43 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # define KEY_FLAG_BACK 2
 # define KEY_FLAG_LEFT 4
 # define KEY_FLAG_RIGHT 8
+# define HELP_LINES 6
 
 /*Render quality modes, cycled with Q*/
 typedef enum quality
@@ -37,13 +38,14 @@ typedef enum quality
 */
 typedef struct s_view
 {
-	int					keys;
-	int					dirty;
-	int					show_fps;
-	int					quality;
-	long				last_tick;
-	long				frame_us;
-}	t_view;
+	int		keys;
+	int		dirty;
+	int		show_fps;
+	int		show_help;
+	int		quality;
+	long	last_tick;
+	long	frame_us;
+}			t_view;
 
 # include "garbage_collector.h"
 
@@ -76,6 +78,13 @@ void					render_frame(t_window_data *data, int step);
 
 /*view_bonuys*/
 long					now_us(void);
-void					init_view(t_window_data *data);
+void					init_view(t_view *view);
+void					draw_text(t_window_data *data, int line, char *text);
+void					draw_overlay(t_window_data *data);
 
+/*help_bonus*/
+void					draw_help(t_window_data *data);
+
+/*font_bonus*/
+void					set_overlay_font(t_window *window);
 #endif

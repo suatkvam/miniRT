@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/06 18:23:14 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/07 21:10:00 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,19 @@
 /* Color of the fps overlay text (0xRRGGBB) */
 # ifndef OVERLAY_COLOR
 #  define OVERLAY_COLOR 0xFFFFFF
+# endif
+
+/* X11 font of the overlay text and the distance between its lines (pixels) */
+# ifndef OVERLAY_FONT
+#  define OVERLAY_FONT "10x20"
+# endif
+
+# ifndef OVERLAY_LINE_HEIGHT
+#  define OVERLAY_LINE_HEIGHT 26
+# endif
+
+# ifndef OVERLAY_X
+#  define OVERLAY_X 10
 # endif
 
 #endif

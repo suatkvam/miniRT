@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 21:18:27 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/06 22:05:18 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/07 21:09:02 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ int	main(int argc, char *argv[])
 	if (!parse_scene_file(argv[1], &scene))
 		return (1);
 	window = init_window();
-		data.window = &window;
+	set_overlay_font(&window);
+	data.window = &window;
 	data.scene = &scene;
 	data.gc = gc_create();
 	if (!data.gc)

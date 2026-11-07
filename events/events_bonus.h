@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: harici <harici@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:55:03 by harici            #+#    #+#             */
-/*   Updated: 2026/11/06 18:25:00 by harici           ###   ########.fr       */
+/*   Updated: 2026/11/07 20:50:52 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 # define KEY_UP 65362
 # define KEY_RIGHT 65363
 # define KEY_DOWN 65364
-
+# define KEY_H 104
 /*X11 event codes and masks used by mlx_hook*/
 # define KEY_PRESS 2
 # define KEY_PRESS_MASK 1
@@ -44,8 +44,8 @@ void	setup_hooks_bonus(t_window_data *data);
 
 /*input_bonus*/
 int		key_press_bonus(int keycode, t_window_data *data);
-int		key_release_bonus(int keycode, t_window_data *data);
-int		expose_hook_bonus(t_window_data *data);
+int		key_release(int keycode, t_window_data *data);
+int		expose_hook(t_window_data *data);
 
 /*loop_bonus*/
 int		loop_hook_bonus(t_window_data *data);
