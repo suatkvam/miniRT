@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 21:18:27 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 21:09:02 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:23:50 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	main(int argc, char *argv[])
 	t_scene			scene;
 	t_window		window;
 	t_window_data	data;
- 
+
 	if (!validate_input(argc, argv))
 		return (1);
 	if (!parse_scene_file(argv[1], &scene))
@@ -45,4 +45,3 @@ int	main(int argc, char *argv[])
 	gc_destroy(data.gc);
 	return (0);
 }
-

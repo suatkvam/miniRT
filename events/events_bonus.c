@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:46:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 20:19:10 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:25:34 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	setup_hooks_bonus(t_window_data *data)
 		key_press_bonus, data);
 	mlx_hook(data->window->win, KEY_RELEASE, KEY_RELEASE_MASK,
 		key_release, data);
-	mlx_hook(data->window->win,  EXPOSE, EXPOSE_MASK,
+	mlx_hook(data->window->win, EXPOSE, EXPOSE_MASK,
 		expose_hook, data);
 	mlx_hook(data->window->win, DESTROY_NOTIFY, DEFAULT_MASK,
 		close_hook_bonus, data);

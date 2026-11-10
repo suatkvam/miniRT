@@ -6,15 +6,15 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 21:36:31 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 21:09:21 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:28:26 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "render_bonus.h"
 #include "engine_settings_bonus.h"
+#include "garbage_collector.h"
 #include "libft.h"
 #include "mlx.h"
-#include "garbage_collector.h"
+#include "render_bonus.h"
 #include <sys/time.h>
 
 /*
@@ -40,22 +40,27 @@ void	init_view(t_view *view)
 	view->quality = QUALITY_AUTO;
 	view->last_tick = now_us();
 	view->frame_us = 1;
+	view->threads = sysconf(_SC_NPROCESSORS_ONLN);
+	if (view->threads > MAX_THREAD)
+		view->threads = MAX_THREAD;
+	if (view->threads < 1)
+		view->threads = 1;
+	view->full_us = 100000;
 }
 
 /*
 ** Builds the "fps: N" text from the duration of the last render. The
 ** caller frees it. Returns NULL if an allocation fails.
 */
-static char	*fps_text(t_window_data *data)
+static char	*label_number(t_window_data *data, char *label, int number)
 {
-	char	*number;
+	char	*text;
 
-	number = gc_itoa(data->gc, (int)(1000000L / (data->view.frame_us + 1)));
-	if (!number)
+	text = gc_itoa(data->gc, number);
+	if (!text)
 		return (NULL);
-	return (gc_strjoin(data->gc, "fps: ", number));
+	return (gc_strjoin(data->gc, label, text));
 }
-
 
 /*
 ** Writes one line of overlay text at the given line number (20 pixels
@@ -83,9 +88,10 @@ void	draw_overlay(t_window_data *data)
 
 	if (!data->view.show_fps || !gc_scope_push(data->gc))
 		return ;
-	draw_text(data, 1, fps_text(data));
+	draw_text(data, 1, label_number(data, "fps: ", (int)(1000000L
+				/ (data->view.frame_us + 1))));
 	draw_text(data, 2, quality_names[data->view.quality]);
+	draw_text(data, 3, label_number(data, "threads: ", data->view.threads));
 	draw_help(data);
 	gc_scope_pop(data->gc);
 }
-

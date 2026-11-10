@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 20:46:49 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 19:32:36 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 18:44:39 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,22 +85,4 @@ void	render_rows(t_render_job *job)
 		render_row(job, y);
 		y += job-> row_stride * job->step;
 	}
-}
-
-/*
-** Renders a whole frame into the image buffer with the given block size
-** (1 = every pixel, 2 = a quarter of the rays). The image is not shown
-** here; the caller puts it on the window.
-*/
-void	render_frame(t_window_data *data, int step)
-{
-	t_render_job	job;
-
-	job.window = data->window;
-	job.scene = data->scene;
-	job.camera_vector = get_camera_vec(data->scene->camera.dir);
-	job.step = step;
-	job.first_row = 0;
-	job.row_stride = 1;
-	render_rows(&job);
 }

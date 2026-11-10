@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 21:10:00 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 19:21:54 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,30 @@
 
 # ifndef OVERLAY_X
 #  define OVERLAY_X 10
+# endif
+
+/* Thread counts: the default at start and the most that T can select */
+# ifndef THREAD_DEFAULT
+#  define THREAD_DEFAULT 8
+# endif
+
+# ifndef MAX_THREAD
+#  define MAX_THREAD 12
+# endif
+
+/* How many values the T key cycles through (1, 2, 4, 8, 12) */
+# ifndef THREAD_OPTIONS
+#  define THREAD_OPTIONS 5
+# endif
+
+/* Frame time the automatic quality mode aims for (microseconds, ~30 fps) */
+# ifndef TARGET_FRAME_US
+#  define TARGET_FRAME_US 33000
+# endif
+
+/* Largest block size the automatic quality mode may pick */
+# ifndef MAX_BLOCK_STEP
+#  define MAX_BLOCK_STEP 8
 # endif
 
 #endif

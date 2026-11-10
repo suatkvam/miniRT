@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 21:10:43 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:27:07 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "render.h"
 # include "types.h"
+# include "garbage_collector.h"
 
 /*Bits of t_view.keys: which movement keys are held down*/
 # define KEY_FLAG_FORWARD 1
@@ -43,11 +44,11 @@ typedef struct s_view
 	int		show_fps;
 	int		show_help;
 	int		quality;
+	int		threads;
 	long	last_tick;
 	long	frame_us;
+	long	full_us;
 }			t_view;
-
-# include "garbage_collector.h"
 
 typedef struct s_window_data
 {
@@ -74,7 +75,10 @@ typedef struct s_render_job
 
 /*render_bonus*/
 void					render_rows(t_render_job *job);
-void					render_frame(t_window_data *data, int step);
+
+/*thread_bonus*/
+void					render_threads(t_window_data *data, int step);
+void					cycle_threads(t_view *view);
 
 /*view_bonuys*/
 long					now_us(void);

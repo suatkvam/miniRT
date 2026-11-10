@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:55:03 by harici            #+#    #+#             */
-/*   Updated: 2026/11/07 20:50:52 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:24:49 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@
 # define KEY_RIGHT 65363
 # define KEY_DOWN 65364
 # define KEY_H 104
+# define KEY_T 116
 /*X11 event codes and masks used by mlx_hook*/
 # define KEY_PRESS 2
 # define KEY_PRESS_MASK 1

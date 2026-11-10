@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 21:01:47 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/07 21:05:19 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:30:33 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,17 @@
 ** font is not installed the default one stays, nothing breaks.
 */
 
-void set_overlay_font(t_window *window)
+void	set_overlay_font(t_window *window)
 {
 	t_xvar		*xvar;
 	t_win_list	*win;
 	XFontStruct	*font;
-	
+
 	xvar = (t_xvar *)window->mlx;
 	win = (t_win_list *)window->win;
 	font = XLoadQueryFont(xvar->display, OVERLAY_FONT);
 	if (!font)
-		return;
+		return ;
 	XSetFont(xvar->display, win->gc, font->fid);
 	XFreeFont(xvar->display, font);
 }
