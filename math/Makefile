@@ -4,7 +4,7 @@ SRCS = vec_ops_1.c \
 		maxf.c
 OBJS = $(SRCS:.c=.o)
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -O2
+CFLAGS = -Wall -Wextra -Werror
 
 all: $(NAME)
 

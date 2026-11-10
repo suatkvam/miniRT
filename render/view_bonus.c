@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 21:36:31 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:28:26 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 21:05:38 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void	init_view(t_view *view)
 	if (view->threads < 1)
 		view->threads = 1;
 	view->full_us = 100000;
+	view->average_us = 100000;
 }
 
 /*
@@ -88,8 +89,8 @@ void	draw_overlay(t_window_data *data)
 
 	if (!data->view.show_fps || !gc_scope_push(data->gc))
 		return ;
-	draw_text(data, 1, label_number(data, "fps: ", (int)(1000000L
-				/ (data->view.frame_us + 1))));
+	draw_text(data, 1, label_number(data, "fps: ",
+			(int)(1000000L / (data->view.average_us + 1))));
 	draw_text(data, 2, quality_names[data->view.quality]);
 	draw_text(data, 3, label_number(data, "threads: ", data->view.threads));
 	draw_help(data);

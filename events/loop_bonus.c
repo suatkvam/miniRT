@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 19:35:10 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:25:48 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 21:05:01 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,12 @@ static void	draw_frame(t_window_data *data)
 	start = now_us();
 	render_threads(data, step);
 	data->view.frame_us = now_us() - start;
-	data->view.full_us = (data->view.frame_us * 3 + data->view.frame_us * step
+	if (data->view.keys)
+		data->view.average_us = (data->view.average_us * 7
+				+ data->view.frame_us) / 8;
+	if (!data->view.keys)
+		data->view.average_us = data->view.frame_us;
+	data->view.full_us = (data->view.full_us * 3 + data->view.frame_us * step
 			* step) / 4;
 	mlx_put_image_to_window(data->window->mlx, data->window->win,
 		data->window->img, 0, 0);

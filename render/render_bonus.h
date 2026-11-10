@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:27:07 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:52:05 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ typedef struct s_view
 	long	last_tick;
 	long	frame_us;
 	long	full_us;
+	long	average_us;
 }			t_view;
 
 typedef struct s_window_data
