@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:55:03 by harici            #+#    #+#             */
-/*   Updated: 2026/08/21 21:10:07 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:24:49 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,33 @@
 # define KEY_A 97
 # define KEY_S 115
 # define KEY_D 100
+# define KEY_Q 113
+# define KEY_F 102
 # define KEY_LEFT 65361
 # define KEY_UP 65362
 # define KEY_RIGHT 65363
 # define KEY_DOWN 65364
-
+# define KEY_H 104
+# define KEY_T 116
 /*X11 event codes and masks used by mlx_hook*/
 # define KEY_PRESS 2
 # define KEY_PRESS_MASK 1
+# define KEY_RELEASE 3
+# define KEY_RELEASE_MASK 2
+# define EXPOSE 12
+# define EXPOSE_MASK 32768
 # define DESTROY_NOTIFY 17
 # define DEFAULT_MASK 0
 
+/*events_bonus*/
 void	setup_hooks_bonus(t_window_data *data);
+
+/*input_bonus*/
+int		key_press_bonus(int keycode, t_window_data *data);
+int		key_release(int keycode, t_window_data *data);
+int		expose_hook(t_window_data *data);
+
+/*loop_bonus*/
+int		loop_hook_bonus(t_window_data *data);
 
 #endif

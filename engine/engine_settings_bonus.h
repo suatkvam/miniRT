@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:43:34 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 19:21:54 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,68 @@
 /* Bump map: density of the bumps, the pattern repeats every 2*pi/f units */
 # ifndef BUMP_FREQUENCY
 #  define BUMP_FREQUENCY 8.0f
+# endif
+
+/* Camera speed in scene units per second (scaled by the frame time) */
+# ifndef MOVE_SPEED
+#  define MOVE_SPEED 4.0f
+# endif
+
+/* Block size of the low quality render: 2 casts a quarter of the rays */
+# ifndef LOW_QUALITY_STEP
+#  define LOW_QUALITY_STEP 2
+# endif
+
+/* Longest frame time (seconds) used for movement, avoids camera jumps */
+# ifndef MAX_FRAME_DT
+#  define MAX_FRAME_DT 0.1f
+# endif
+
+/* Sleep of an idle loop turn in microseconds */
+# ifndef IDLE_SLEEP_US
+#  define IDLE_SLEEP_US 1000
+# endif
+
+/* Color of the fps overlay text (0xRRGGBB) */
+# ifndef OVERLAY_COLOR
+#  define OVERLAY_COLOR 0xFFFFFF
+# endif
+
+/* X11 font of the overlay text and the distance between its lines (pixels) */
+# ifndef OVERLAY_FONT
+#  define OVERLAY_FONT "10x20"
+# endif
+
+# ifndef OVERLAY_LINE_HEIGHT
+#  define OVERLAY_LINE_HEIGHT 26
+# endif
+
+# ifndef OVERLAY_X
+#  define OVERLAY_X 10
+# endif
+
+/* Thread counts: the default at start and the most that T can select */
+# ifndef THREAD_DEFAULT
+#  define THREAD_DEFAULT 8
+# endif
+
+# ifndef MAX_THREAD
+#  define MAX_THREAD 12
+# endif
+
+/* How many values the T key cycles through (1, 2, 4, 8, 12) */
+# ifndef THREAD_OPTIONS
+#  define THREAD_OPTIONS 5
+# endif
+
+/* Frame time the automatic quality mode aims for (microseconds, ~30 fps) */
+# ifndef TARGET_FRAME_US
+#  define TARGET_FRAME_US 33000
+# endif
+
+/* Largest block size the automatic quality mode may pick */
+# ifndef MAX_BLOCK_STEP
+#  define MAX_BLOCK_STEP 8
 # endif
 
 #endif

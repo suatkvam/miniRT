@@ -6,12 +6,26 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 17:13:06 by akivam            #+#    #+#             */
-/*   Updated: 2026/10/31 17:17:41 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:58:56 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
 #include "engine_bonus.h"
+
+/*
+** True when the light can reach the hit point: the surface has to face
+** it, otherwise diffuse and specular are zero anyway and the shadow ray
+** can be skipped, and nothing may block the way.
+*/
+static t_bool	light_reaches(t_hit hit, t_light light, t_scene *scene)
+{
+	t_3D_vec	light_direction;
+
+	light_direction = vec3_normalize(vec3_sub(light.pos, hit.point));
+	if (vec3_dot(hit.normal, light_direction) <= 0.0f)
+		return (FALSE);
+	return (!is_in_shadow(hit, light, scene));
+}
 
 /*
 ** Clamps each color channel to the valid [0, 255] range,
@@ -44,7 +58,7 @@ t_color	calc_lighting(t_hit hit, t_scene *scene)
 	result = calc_ambient(hit, scene->ambient);
 	while (i < scene->light_count)
 	{
-		if (!is_in_shadow(hit, scene->light[i], scene))
+		if (light_reaches(hit, scene->light[i], scene))
 		{
 			diffuse = calc_diffuse(hit, scene->light[i]);
 			specular = calc_specular(hit, scene->light[i], scene->camera.pos);

@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 19:18:25 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:18:45 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 21:21:05 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static t_bool	wrap_cylinder(t_ray ray, t_object object, t_hit *hit)
 ** using the enum value as a direct array index (no switch/case).
 ** Array order must match t_obj_type: SPHERE, CYLINDER, PLANE.
 */
-static t_intersect_func	get_intersect_func(t_obj_type type)
+t_intersect_func	get_intersect_func(t_obj_type type)
 {
 	static t_intersect_func	obj_wrap[OBJ_COUNT] = {wrap_sphere, wrap_cylinder,
 		wrap_plane, wrap_cone, wrap_hyperboloid, wrap_paraboloid};

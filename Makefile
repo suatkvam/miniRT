@@ -36,8 +36,7 @@ RM = rm -f
 
 # Bonus objects are built with the bonus type header forced in first.
 # types_bonus.h defines TYPES_H, so the regular types.h is skipped.
-BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread
-
+BONUS_CFLAGS = $(CFLAGS) -include types_bonus.h -pthread -O2
 LEXER_SRCS		=	lexer.c \
 					tokenize.c
 
@@ -77,8 +76,6 @@ SRCS =	main.c \
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
-BONUS_PARSER_SRCS	=	dispatch_bonus.c \
-						parse_objects_bonus.c
 BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						checker_bonus.c \
 						intersect_bonus.c \
@@ -87,19 +84,26 @@ BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						texture_bonus.c \
 						quadrics_bonus.c \
 						quadric_shapes_bonus.c \
-						wrap_quadrics_bonus.c
-BONUS_RENDER_SRCS	=	thread_bonus.c
-BONUS_EVENTS_SRCS	=	events_bonus.c
+						wrap_quadrics_bonus.c \
+						shadow_bonus.c
+BONUS_RENDER_SRCS	=	thread_bonus.c \
+						render_bonus.c \
+						view_bonus.c \
+						help_bonus.c \
+						font_bonus.c
+BONUS_EVENTS_SRCS	=	events_bonus.c \
+						input_bonus.c \
+						loop_bonus.c
 BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 						parse_objects_bonus.c \
 						parse_quadrics_bonus.c
 BONUS_SRCS =	main_bonus.c \
 				$(addprefix lexer/, $(LEXER_SRCS)) \
 				$(filter-out parser/dispatch.c parser/parse_objects.c, \
-					$(addprefix parser/, $(PARSER_SRCS))) \
+				$(addprefix parser/, $(PARSER_SRCS))) \
 				$(addprefix parser/, $(BONUS_PARSER_SRCS)) \
-				$(filter-out engine/lighting.c engine/intersect.c, \
-					$(addprefix engine/, $(ENGINE_SRCS))) \
+				$(filter-out engine/lighting.c engine/intersect.c engine/shadow.c, \
+				$(addprefix engine/, $(ENGINE_SRCS))) \
 				$(addprefix engine/, $(BONUS_ENGINE_SRCS)) \
 				$(addprefix render/, $(RENDER_SRCS)) \
 				$(addprefix render/, $(BONUS_RENDER_SRCS)) \
@@ -107,16 +111,28 @@ BONUS_SRCS =	main_bonus.c \
 
 BONUS_OBJS = $(addprefix $(BONUS_OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
+MAND_STAMP = $(OBJ_DIR)/.linked
+BONUS_STAMP = $(BONUS_OBJ_DIR)/.linked
+
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB) $(MATH_LIB)
+$(NAME): $(OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB) $(MATH_LIB) $(MAND_STAMP)
 	@echo "Linking $(NAME)..."
 	@$(CC) $(OBJS) $(LIBFT_FLAGS) $(GC_FLAGS) $(MLX_FLAGS) $(MATH_FLAGS) -o $(NAME)
+	@$(RM) $(BONUS_STAMP)
 	@echo "\033[32mSuccessfully built $(NAME)!\033[0m"
 
-bonus: $(BONUS_OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB) $(MATH_LIB)
+$(MAND_STAMP):
+	@mkdir -p $(@D)
+	@touch $@
+
+bonus: $(BONUS_STAMP)
+
+$(BONUS_STAMP): $(BONUS_OBJS) $(LIBFT_LIB) $(GC_LIB) $(MLX_LIB) $(MATH_LIB)
 	@echo "Linking $(NAME) with bonus..."
 	@$(CC) $(BONUS_OBJS) $(LIBFT_FLAGS) $(GC_FLAGS) $(MATH_FLAGS) $(MLX_FLAGS) -pthread -o $(NAME)
+	@$(RM) $(MAND_STAMP)
+	@touch $@
 	@echo "\033[32mSuccessfully built $(NAME) with bonus!\033[0m"
 
 $(OBJ_DIR)/%.o: %.c $(LIBFT_LIB) $(GC_LIB) $(MATH_LIB) $(MLX_LIB)
@@ -172,7 +188,6 @@ $(MLX_LIB):
 clean:
 	@if [ -d "$(LIBFT_DIR)" ]; then make -s -C $(LIBFT_DIR) clean; fi
 	@if [ -d "$(GC_DIR)" ]; then make -s -C $(GC_DIR) clean; fi
-# 	@if [ -f "$(MLX_DIR)/Makefile" ]; then make -s -C $(MLX_DIR) clean; fi
 	@if [ -f "$(MLX_DIR)/Makefile" ]; then make -s -C $(MLX_DIR) clean >/dev/null 2>&1; fi
 	@if [ -d "$(MATH_DIR)" ]; then make -s -C $(MATH_DIR) clean; fi
 	@$(RM) -r $(OBJ_DIR) $(BONUS_OBJ_DIR)
@@ -182,7 +197,7 @@ fclean: clean
 	@if [ -d "$(LIBFT_DIR)" ]; then make -s -C $(LIBFT_DIR) fclean; fi
 	@if [ -d "$(GC_DIR)" ]; then make -s -C $(GC_DIR) fclean; fi
 	@if [ -d "$(MATH_DIR)" ]; then make -s -C $(MATH_DIR) fclean; fi
-	@$(RM) $(NAME)
+	@$(RM) $(NAME) $(MAND_STAMP) $(BONUS_STAMP)
 	@echo "Removed binary: $(NAME)."
 
 re: fclean all

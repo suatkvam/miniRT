@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 21:18:27 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:25:05 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/10 20:23:50 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,17 @@ int	main(int argc, char *argv[])
 		return (1);
 	if (!parse_scene_file(argv[1], &scene))
 		return (1);
-	scene.objects[0].bump = 1.0f;
 	window = init_window();
+	set_overlay_font(&window);
 	data.window = &window;
 	data.scene = &scene;
+	data.gc = gc_create();
+	if (!data.gc)
+		return (1);
+	init_view(&data.view);
 	setup_hooks_bonus(&data);
-	render_scene(&window, &scene);
-	mlx_put_image_to_window(window.mlx, window.win, window.img, 0, 0);
 	mlx_loop(window.mlx);
 	destroy_window(&window);
+	gc_destroy(data.gc);
 	return (0);
 }
