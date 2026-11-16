@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:55:03 by harici            #+#    #+#             */
-/*   Updated: 2026/11/10 20:24:49 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:35:26 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,17 @@
 # define EXPOSE_MASK 32768
 # define DESTROY_NOTIFY 17
 # define DEFAULT_MASK 0
+/*X11 mouse events: ButtonMotionMask only reports moves while a button is down*/
+# define BUTTON_PRESS 4
+# define BUTTON_PRESS_MASK 4
+# define BUTTON_RELEASE 5
+# define BUTTON_RELEASE_MASK 8
+# define MOTION_NOTIFY 6
+# define BUTTON_MOTION_MASK 8192
+# define MOUSE_LEFT 1
+# define KEY_M 109
+# define FOCUS_OUT 10
+# define FOCUS_CHANGE_MASK 2097152
 
 /*events_bonus*/
 void	setup_hooks_bonus(t_window_data *data);
@@ -50,5 +61,16 @@ int		expose_hook(t_window_data *data);
 
 /*loop_bonus*/
 int		loop_hook_bonus(t_window_data *data);
+
+/*camera_turn_bonus*/
+int		mouse_press(int button, int x, int y, t_window_data *data);
+int		mouse_release(int button, int x, int y, t_window_data *data);
+int		mouse_move(int x, int y, t_window_data *data);
+void	turn_camera(t_window_data *data);
+
+/*camera_turn_bonus*/
+void	turn_camera(t_window_data *data);
+void	toggle_mouse_look(t_window_data *data);
+int		focus_out_hook(t_window_data *data);
 
 #endif

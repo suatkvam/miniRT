@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 19:35:10 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 21:05:01 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:37:09 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,9 @@ static void	update_camera(t_window_data *data, float dt)
 
 /*
 ** Block size for the next frame: 1 renders every pixel, LOW_QUALITY_STEP
-** renders one ray per block. Automatic mode goes low only while a
-** movement key is held.
+** renders one ray per block. Automatic mode picks the size from the
+** estimated full quality frame time, but only while a movement key is
+** held or the mouse drags.
 */
 static int	pick_step(t_view *view)
 {
@@ -64,7 +65,7 @@ static int	pick_step(t_view *view)
 
 	if (view->quality == QUALITY_LOW)
 		return (LOW_QUALITY_STEP);
-	if (view->quality == QUALITY_AUTO && view->keys)
+	if (view->quality == QUALITY_AUTO && (view->keys || view->turning))
 	{
 		step = (int)ceilf(sqrtf((float)view->full_us / TARGET_FRAME_US));
 		if (step < 1)
@@ -89,10 +90,10 @@ static void	draw_frame(t_window_data *data)
 	start = now_us();
 	render_threads(data, step);
 	data->view.frame_us = now_us() - start;
-	if (data->view.keys)
+	if (data->view.keys || data->view.turning)
 		data->view.average_us = (data->view.average_us * 7
 				+ data->view.frame_us) / 8;
-	if (!data->view.keys)
+	if (!data->view.keys && !data->view.turning)
 		data->view.average_us = data->view.frame_us;
 	data->view.full_us = (data->view.full_us * 3 + data->view.frame_us * step
 			* step) / 4;
@@ -104,8 +105,9 @@ static void	draw_frame(t_window_data *data)
 
 /*
 ** Runs once per MLX loop turn: measures the time since the last turn,
-** applies held movement keys and redraws only when something changed.
-** Without the short sleep an idle loop would use a whole core.
+** applies the mouse drag and the held movement keys, and redraws only
+** when something changed. Without the short sleep an idle loop would use
+** a whole core.
 */
 int	loop_hook_bonus(t_window_data *data)
 {
@@ -117,6 +119,7 @@ int	loop_hook_bonus(t_window_data *data)
 	data->view.last_tick = tick;
 	if (dt > MAX_FRAME_DT)
 		dt = MAX_FRAME_DT;
+	turn_camera(data);
 	if (data->view.keys)
 		update_camera(data, dt);
 	if (!data->view.dirty)

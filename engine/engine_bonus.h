@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:39:21 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 21:36:02 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 18:55:44 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,5 +58,8 @@ t_bool				wrap_paraboloid(t_ray ray, t_object obj, t_hit *hit);
 void				apply_texture(t_hit *hit, t_object *object);
 
 t_intersect_func	get_intersect_func(t_obj_type type);
+
+/*camera turn*/
+void				rotate_camera(t_scene *scene, float yaw, float pitch);
 
 #endif

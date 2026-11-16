@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 19:35:07 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:26:16 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:36:15 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,8 @@ static void	toggle_option(t_window_data *data, int keycode)
 		cycle_threads(&data->view);
 		data->view.dirty = 1;
 	}
+	else if (keycode == KEY_M)
+		toggle_mouse_look(data);
 }
 
 /*

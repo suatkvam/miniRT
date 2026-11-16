@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:52:05 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:35:06 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,13 @@ typedef struct s_view
 	int		show_help;
 	int		quality;
 	int		threads;
+	int		mouse_down;
+	int		mouse_x;
+	int		mouse_y;
+	int		turn_x;
+	int		turn_y;
+	int		mouse_look;
+	int		turning;
 	long	last_tick;
 	long	frame_us;
 	long	full_us;
