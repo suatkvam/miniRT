@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 19:21:54 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:08:40 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,21 @@
 /* Largest block size the automatic quality mode may pick */
 # ifndef MAX_BLOCK_STEP
 #  define MAX_BLOCK_STEP 8
+# endif
+
+/* Camera turn speed in radians per second, and the steepest allowed look
+** (|dir.y|, 0.98 is about 78 degrees up or down) */
+# ifndef ROTATE_SPEED
+#  define ROTATE_SPEED 1.5f
+# endif
+
+# ifndef MAX_PITCH
+#  define MAX_PITCH 0.98f
+# endif
+
+/* Camera turn in radians per pixel of mouse drag */
+# ifndef MOUSE_SENSITIVITY
+#  define MOUSE_SENSITIVITY 0.004f
 # endif
 
 #endif

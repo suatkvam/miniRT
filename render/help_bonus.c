@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 20:36:16 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:29:58 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:57:11 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@
 void	draw_help(t_window_data *data)
 {
 	static char	*help_lines[HELP_LINES] = {"W A S D / arrows: move",
-		"Q: quality mode", "T: threads", "F: hide overlay",
-		"H: hide keys", "ESC: quit"};
+		"M: mouse look", "Q: quality mode", "T: threads",
+		"F: hide overlay", "H: hide keys", "ESC: quit"};
 	int			i;
 
 	if (!data->view.show_help)

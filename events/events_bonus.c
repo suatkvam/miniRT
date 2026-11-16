@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:46:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:25:34 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 19:55:05 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,17 +26,18 @@ static int	close_hook_bonus(t_window_data *data)
 
 /*
 ** Registers the bonus hooks: key press and release (held-key movement),
-** expose, the window-close button, and the per-turn loop hook that moves
-** the camera and draws. Must be called after the window exists and
-** before mlx_loop().
+** the mouse (drag to look around), expose, the window-close button, and
+** the per-turn loop hook that moves the camera and draws. Must be called
+** after the window exists and before mlx_loop().
 */
-
 void	setup_hooks_bonus(t_window_data *data)
 {
 	mlx_hook(data->window->win, KEY_PRESS, KEY_PRESS_MASK,
 		key_press_bonus, data);
 	mlx_hook(data->window->win, KEY_RELEASE, KEY_RELEASE_MASK,
 		key_release, data);
+	mlx_hook(data->window->win, FOCUS_OUT, FOCUS_CHANGE_MASK,
+		focus_out_hook, data);
 	mlx_hook(data->window->win, EXPOSE, EXPOSE_MASK,
 		expose_hook, data);
 	mlx_hook(data->window->win, DESTROY_NOTIFY, DEFAULT_MASK,

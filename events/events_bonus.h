@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 20:55:03 by harici            #+#    #+#             */
-/*   Updated: 2026/11/10 20:24:49 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 20:11:05 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,10 @@
 # define EXPOSE_MASK 32768
 # define DESTROY_NOTIFY 17
 # define DEFAULT_MASK 0
+/*X11 mouse events: ButtonMotionMask only reports moves while a button is down*/
+# define KEY_M 109
+# define FOCUS_OUT 10
+# define FOCUS_CHANGE_MASK 2097152
 
 /*events_bonus*/
 void	setup_hooks_bonus(t_window_data *data);
@@ -50,5 +54,10 @@ int		expose_hook(t_window_data *data);
 
 /*loop_bonus*/
 int		loop_hook_bonus(t_window_data *data);
+
+/*camera_turn_bonus*/
+void	turn_camera(t_window_data *data);
+void	toggle_mouse_look(t_window_data *data);
+int		focus_out_hook(t_window_data *data);
 
 #endif

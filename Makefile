@@ -93,7 +93,8 @@ BONUS_RENDER_SRCS	=	thread_bonus.c \
 						font_bonus.c
 BONUS_EVENTS_SRCS	=	events_bonus.c \
 						input_bonus.c \
-						loop_bonus.c
+						loop_bonus.c \
+						camera_turn_bonus.c
 BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 						parse_objects_bonus.c \
 						parse_quadrics_bonus.c

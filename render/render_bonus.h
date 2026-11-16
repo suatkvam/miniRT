@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/10 20:52:05 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/16 20:11:46 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 # define KEY_FLAG_BACK 2
 # define KEY_FLAG_LEFT 4
 # define KEY_FLAG_RIGHT 8
-# define HELP_LINES 6
+# define HELP_LINES 7
 
 /*Render quality modes, cycled with Q*/
 typedef enum quality
@@ -45,6 +45,8 @@ typedef struct s_view
 	int		show_help;
 	int		quality;
 	int		threads;
+	int		mouse_look;
+	int		turning;
 	long	last_tick;
 	long	frame_us;
 	long	full_us;
