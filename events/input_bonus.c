@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 19:35:07 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/16 19:36:15 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/19 18:57:18 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,24 +14,10 @@
 #include "mlx.h"
 
 /*
-** Maps a movement key to its bit in t_view.keys, or 0 for any other key.
-*/
-static int	key_to_flag(int keycode)
-{
-	if (keycode == KEY_W || keycode == KEY_UP)
-		return (KEY_FLAG_FORWARD);
-	if (keycode == KEY_S || keycode == KEY_DOWN)
-		return (KEY_FLAG_BACK);
-	if (keycode == KEY_A || keycode == KEY_LEFT)
-		return (KEY_FLAG_LEFT);
-	if (keycode == KEY_D || keycode == KEY_RIGHT)
-		return (KEY_FLAG_RIGHT);
-	return (0);
-}
-
-/*
 ** One-shot keys: Q cycles the quality mode, F shows or hides the fps
-** overlay. Both ask for a redraw so the change shows up at once.
+** overlay, H the key help, T steps the thread count, M switches the mouse
+** look and TAB selects the next object or light. Each one asks for a
+** redraw so the change shows up at once.
 */
 static void	toggle_option(t_window_data *data, int keycode)
 {
@@ -57,12 +43,14 @@ static void	toggle_option(t_window_data *data, int keycode)
 	}
 	else if (keycode == KEY_M)
 		toggle_mouse_look(data);
+	else if (keycode == KEY_TAB)
+		select_next(data);
 }
 
 /*
-** A key went down: ESC ends the loop, movement keys are remembered as
-** held, option keys are handled. Nothing is rendered here; the loop hook
-** moves the camera and draws.
+** A key went down: ESC ends the loop, movement keys (camera and object)
+** are remembered as held, option keys are handled. Nothing is rendered
+** here; the loop hook moves things and draws.
 */
 int	key_press_bonus(int keycode, t_window_data *data)
 {

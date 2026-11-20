@@ -85,16 +85,20 @@ BONUS_ENGINE_SRCS	=	camera_bonus.c \
 						quadrics_bonus.c \
 						quadric_shapes_bonus.c \
 						wrap_quadrics_bonus.c \
-						shadow_bonus.c
+						shadow_bonus.c \
+						object_bonus.c
 BONUS_RENDER_SRCS	=	thread_bonus.c \
 						render_bonus.c \
 						view_bonus.c \
 						help_bonus.c \
-						font_bonus.c
+						font_bonus.c \
+						selection_bonus.c
 BONUS_EVENTS_SRCS	=	events_bonus.c \
 						input_bonus.c \
 						loop_bonus.c \
-						camera_turn_bonus.c
+						camera_turn_bonus.c \
+						object_move_bonus.c \
+						keys_bonus.c
 BONUS_PARSER_SRCS	=	dispatch_bonus.c \
 						parse_objects_bonus.c \
 						parse_quadrics_bonus.c

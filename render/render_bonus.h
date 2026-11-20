@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/16 20:11:46 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/19 19:14:47 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,7 @@
 # include "types.h"
 # include "garbage_collector.h"
 
-/*Bits of t_view.keys: which movement keys are held down*/
-# define KEY_FLAG_FORWARD 1
-# define KEY_FLAG_BACK 2
-# define KEY_FLAG_LEFT 4
-# define KEY_FLAG_RIGHT 8
-# define HELP_LINES 7
+# define HELP_LINES 9
 
 /*Render quality modes, cycled with Q*/
 typedef enum quality
@@ -47,6 +42,7 @@ typedef struct s_view
 	int		threads;
 	int		mouse_look;
 	int		turning;
+	int		selected;
 	long	last_tick;
 	long	frame_us;
 	long	full_us;
@@ -94,4 +90,10 @@ void					draw_help(t_window_data *data);
 
 /*font_bonus*/
 void					set_overlay_font(t_window *window);
+
+char	*label_number(t_window_data *data, char *label, int number);
+
+/*selection_bonus*/
+char	*selection_text(t_window_data *data);
+
 #endif

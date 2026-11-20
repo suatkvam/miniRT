@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 19:35:10 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/16 20:09:22 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/19 19:17:10 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,10 @@ int	loop_hook_bonus(t_window_data *data)
 		dt = MAX_FRAME_DT;
 	turn_camera(data);
 	if (data->view.keys)
+	{
 		update_camera(data, dt);
+		move_selection(data, dt);
+	}
 	if (!data->view.dirty)
 	{
 		usleep(IDLE_SLEEP_US);

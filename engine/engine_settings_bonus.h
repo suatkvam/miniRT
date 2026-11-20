@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/16 19:08:40 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/18 19:07:09 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,11 @@
 /* Camera turn in radians per pixel of mouse drag */
 # ifndef MOUSE_SENSITIVITY
 #  define MOUSE_SENSITIVITY 0.004f
+# endif
+
+/* Speed of the selected object or light in scene units per second */
+# ifndef OBJECT_SPEED
+#  define OBJECT_SPEED 3.0f
 # endif
 
 #endif

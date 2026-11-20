@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 20:11:26 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/02 18:43:39 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/18 19:25:11 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 # define ENGINE_SETTINGS_H
 
 # ifndef WIDTH
-#  define WIDTH 1280
+#  define WIDTH 460
 # endif
 
 # ifndef HEIGHT
-#  define HEIGHT 720
+#  define HEIGHT 320
 # endif
 
 # define EPSILON 0.0001f

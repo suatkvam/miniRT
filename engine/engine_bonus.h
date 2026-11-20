@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:39:21 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/16 18:55:44 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/18 19:10:10 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,4 +62,7 @@ t_intersect_func	get_intersect_func(t_obj_type type);
 /*camera turn*/
 void				rotate_camera(t_scene *scene, float yaw, float pitch);
 
+/* object and light selection*/
+void				move_selected(t_scene *scene, int selected, t_3D_vec delta);
+int					next_selection(t_scene *scene, int selected);
 #endif
