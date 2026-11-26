@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 18:58:40 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/15 19:22:12 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/26 16:21:26 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_camera_vectors	get_camera_vec(t_3D_vec dir)
 	t_camera_vectors	camera_vec;
 	t_3D_vec			world_up;
 
-	if (fabsf(dir.y) == 0.999f)
+	if (fabsf(dir.y) > 0.999f)
 		world_up = (t_3D_vec){1.0f, 0.0f, 0.0f};
 	else
 		world_up = (t_3D_vec){0.0f, 1.0f, 0.0f};
@@ -59,15 +59,16 @@ static float	clamp_fov(float fov)
 /*
 ** Computes the viewport's full height at a distance of 1 unit
 ** from the camera, based on the horizontal FOV (in degrees).
-** viewport_height = 2 * tan(fov_in_radians / 2)
+** viewport_width  = 2 * tan(fov_in_radians / 2)
+** viewport_height = viewport_width * (HEIGHT / WIDTH)
 */
-float	get_viewport_height(float fov)
+float	get_viewport_width(float fov)
 {
 	fov = clamp_fov(fov);
 	return (2 * tanf(deg_to_rad(fov) / 2));
 }
 
-float	get_viewport_width(float fov)
+float	get_viewport_height(float fov)
 {
-	return (get_viewport_height(fov) * (WIDTH / (float)HEIGHT));
+	return (get_viewport_width(fov) * (HEIGHT / (float)WIDTH));
 }
