@@ -6,12 +6,12 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:50:15 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/20 22:14:40 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/27 21:20:24 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "events_bonus.h"
- 
+
 /*
 ** Camera movement keys: W A S D and the arrow keys. 0 for any other key.
 */
@@ -27,7 +27,7 @@ static int	camera_key_flag(int keycode)
 		return (KEY_FLAG_RIGHT);
 	return (0);
 }
- 
+
 /*
 ** Keys that move the selected object or light: J and L left and right,
 ** I and K away from and toward the camera, U and O up and down. 0 for any
@@ -55,7 +55,7 @@ static int	object_key_flag(int keycode)
 ** camera keys and the object keys live in separate tables, this is the one
 ** place that asks both.
 */
-int key_to_flag(int keycode)
+int	key_to_flag(int keycode)
 {
 	int	flag;
 

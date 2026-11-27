@@ -6,12 +6,12 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 22:00:56 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/20 22:07:12 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/27 21:20:33 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "events_bonus.h"
 #include "engine_bonus.h"
+#include "events_bonus.h"
 
 /*
 ** Sums the directions of the held object keys, as seen from the camera:
@@ -20,7 +20,7 @@
 ** vertical axis. Opposite keys cancel.
 */
 
-static t_3D_vec object_direction(int keys, t_camera_vectors camera_vector)
+static t_3D_vec	object_direction(int keys, t_camera_vectors camera_vector)
 {
 	t_3D_vec	direction;
 	t_3D_vec	ahead;
@@ -51,7 +51,7 @@ static t_3D_vec object_direction(int keys, t_camera_vectors camera_vector)
 void	move_selection(t_window_data *data, float dt)
 {
 	t_3D_vec	direction;
- 
+
 	if (data->view.selected == 0)
 		return ;
 	direction = object_direction(data->view.keys,
@@ -59,11 +59,11 @@ void	move_selection(t_window_data *data, float dt)
 	if (vec3_length(direction) < EPSILON)
 		return ;
 	direction = vec3_normalize(direction);
-	move_selected(data->scene, data->view.selected,
-		vec3_mul(direction, OBJECT_SPEED * dt));
+	move_selected(data->scene, data->view.selected, vec3_mul(direction,
+			OBJECT_SPEED * dt));
 	data->view.dirty = 1;
 }
- 
+
 /*
 ** TAB: select the next object or light and redraw so the overlay line
 ** changes at once.

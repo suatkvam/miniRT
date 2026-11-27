@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 19:18:19 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/20 22:00:18 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/27 21:19:45 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 ** vector for every type. Keep the position as the first field of the shape
 ** structs, or this breaks without a compiler error.
 */
-static t_3D_vec *selected_position(t_scene *scene, int selected)
+static t_3D_vec	*selected_position(t_scene *scene, int selected)
 {
 	if (selected <= 0)
 		return (NULL);
@@ -37,12 +37,12 @@ static t_3D_vec *selected_position(t_scene *scene, int selected)
 ** Moves the selected object or light by delta. Nothing selected: nothing
 ** happens.
 */
-void move_selected(t_scene *scene, int selected, t_3D_vec delta)
+void	move_selected(t_scene *scene, int selected, t_3D_vec delta)
 {
 	t_3D_vec	*position;
 
 	position = selected_position(scene, selected);
-	if(position)
+	if (position)
 		*position = vec3_add(*position, delta);
 }
 
@@ -50,7 +50,7 @@ void move_selected(t_scene *scene, int selected, t_3D_vec delta)
 ** The selection that follows `selected`: none, every object, every light,
 ** then none again.
 */
-int next_selection(t_scene *scene, int selected)
+int	next_selection(t_scene *scene, int selected)
 {
 	return ((selected + 1) % (scene->obj_count + scene->light_count + 1));
 }
