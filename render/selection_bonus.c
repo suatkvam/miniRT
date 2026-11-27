@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 22:07:33 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/20 22:08:26 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/27 21:37:09 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ char	*selection_text(t_window_data *data)
 		"selected: cylinder ", "selected: plane ", "selected: cone ",
 		"selected: hyperboloid ", "selected: paraboloid "};
 	int			selected;
- 
+
 	selected = data->view.selected;
 	if (selected <= 0)
 		return ("selected: none (TAB)");

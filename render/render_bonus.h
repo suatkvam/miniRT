@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 20:31:12 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/19 19:14:47 by akivam           ###   ########.fr       */
+/*   Updated: 2026/11/27 21:36:56 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,9 +91,10 @@ void					draw_help(t_window_data *data);
 /*font_bonus*/
 void					set_overlay_font(t_window *window);
 
-char	*label_number(t_window_data *data, char *label, int number);
+char					*label_number(t_window_data *data, char *label,
+							int number);
 
 /*selection_bonus*/
-char	*selection_text(t_window_data *data);
+char					*selection_text(t_window_data *data);
 
 #endif
