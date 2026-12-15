@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/18 19:07:09 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/15 22:05:04 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,6 @@
 /* Bump map: density of the bumps, the pattern repeats every 2*pi/f units */
 # ifndef BUMP_FREQUENCY
 #  define BUMP_FREQUENCY 8.0f
-# endif
-
-/* Camera speed in scene units per second (scaled by the frame time) */
-# ifndef MOVE_SPEED
-#  define MOVE_SPEED 4.0f
 # endif
 
 /* Block size of the low quality render: 2 casts a quarter of the rays */

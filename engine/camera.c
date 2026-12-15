@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 18:58:40 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/26 16:21:26 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/15 22:22:37 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,17 +57,20 @@ static float	clamp_fov(float fov)
 }
 
 /*
-** Computes the viewport's full height at a distance of 1 unit
+** Computes the viewport's full width at a distance of 1 unit
 ** from the camera, based on the horizontal FOV (in degrees).
-** viewport_width  = 2 * tan(fov_in_radians / 2)
-** viewport_height = viewport_width * (HEIGHT / WIDTH)
+** viewport_width = 2 * tan(fov_in_radians / 2)
 */
-float	get_viewport_width(float fov)
+float	get_viewport_width(float get_viewport_height)
 {
-	fov = clamp_fov(fov);
-	return (2 * tanf(deg_to_rad(fov) / 2));
+	get_viewport_height = clamp_fov(get_viewport_height);
+	return (2 * tanf(deg_to_rad(get_viewport_height) / 2));
 }
 
+/*
+** The height follows from the width and the aspect ratio of the window.
+** viewport_height = viewport_width * (HEIGHT / WIDTH)
+*/
 float	get_viewport_height(float fov)
 {
 	return (get_viewport_width(fov) * (HEIGHT / (float)WIDTH));
