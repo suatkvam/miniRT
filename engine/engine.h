@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/07 22:06:23 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/15 19:16:43 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/15 22:11:41 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,8 @@ t_3D_vec			ray_at(t_ray ray, float t);
 
 /*camera prepare render fuction*/
 t_camera_vectors	get_camera_vec(t_3D_vec dir);
-float				get_viewport_height(float fov);
 float				get_viewport_width(float get_viewport_height);
+float				get_viewport_height(float fov);
 
 /*generate ray*/
 t_3D_vec			get_ndc(int x, int y);
