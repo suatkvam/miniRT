@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/02 15:03:11 by akivam            #+#    #+#             */
-/*   Updated: 2026/11/01 20:30:31 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/16 19:31:32 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 # define TYPES_H
 
 # ifndef MAX_OBJECTS
-#  define MAX_OBJECTS 64
+#  define MAX_OBJECTS 300
 # endif
 
 # ifndef MAX_LIGHTS
-#  define MAX_LIGHTS 16
+#  define MAX_LIGHTS 200
 # endif
 
 /*shared data types for miniRT- used by both parser and engine*/

@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:42:43 by akivam            #+#    #+#             */
-/*   Updated: 2026/12/15 22:05:04 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/16 18:35:27 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@
 # endif
 
 # ifndef OVERLAY_LINE_HEIGHT
-#  define OVERLAY_LINE_HEIGHT 26
+#  define OVERLAY_LINE_HEIGHT 22
 # endif
 
 # ifndef OVERLAY_X
