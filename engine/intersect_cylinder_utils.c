@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 18:59:20 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/15 19:17:29 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/19 01:13:16 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,23 +42,26 @@ static float	calc_discriminant(t_3D_vec dir_perp, t_3D_vec orgin_perp,
 }
 
 /*
-** Solves the quadratic equation for the nearest valid t.
-** Returns FALSE if no real root exists (discriminant < 0)
-** or if the intersection lies behind the ray origin (t < 0).
+** Solves the quadratic equation for the lateral surface.
+** 't' points to an array of two floats: t[0] gets the near root and
+** t[1] the far root. Returns FALSE if the ray is parallel to the axis or
+** no real root exists. Choosing a root (in front of the ray, inside the
+** height range) is left to the caller.
 */
 t_bool	solve_t(t_3D_vec dir_perp, t_3D_vec orgin_perp, float radius, float *t)
 {
 	t_quadratic	q;
 	float		discriminant;
+	float		root;
 
 	discriminant = calc_discriminant(dir_perp, orgin_perp, radius, &q);
 	if (fabsf(q.a) < EPSILON)
 		return (FALSE);
 	if (discriminant < 0)
 		return (FALSE);
-	*t = (-q.b - sqrtf(discriminant)) / (2 * q.a);
-	if (*t < 0)
-		return (FALSE);
+	root = sqrtf(discriminant);
+	t[0] = (-q.b - root) / (2 * q.a);
+	t[1] = (-q.b + root) / (2 * q.a);
 	return (TRUE);
 }
 

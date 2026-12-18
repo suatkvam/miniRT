@@ -6,7 +6,7 @@
 /*   By: akivam <akivam@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 21:36:41 by akivam            #+#    #+#             */
-/*   Updated: 2026/08/15 19:20:35 by akivam           ###   ########.fr       */
+/*   Updated: 2026/12/19 01:12:50 by akivam           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,28 @@ static float	calc_discriminant(t_ray ray, t_sphere sphere,
 }
 
 /*
+** Picks the nearest root that lies in front of the ray. From outside the
+** sphere that is the near root; from inside the near root is behind the
+** origin and the far root is the inner wall.
+*/
+static t_bool	pick_root(float a, float b, float discriminant, float *t)
+{
+	float	root;
+
+	root = sqrtf(discriminant);
+	*t = (-b - root) / (2 * a);
+	if (*t >= 0)
+		return (TRUE);
+	*t = (-b + root) / (2 * a);
+	if (*t < 0)
+		return (FALSE);
+	return (TRUE);
+}
+
+/*
 ** Tests whether a ray intersects a sphere.
 ** On success, fills 'hit' with intersection distance, point, normal, color.
-** Returns TRUE if intersection found (t > 0), FALSE otherwise.
+** The normal always faces the ray, so the inside of the sphere is lit too.
 */
 t_bool	intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit)
 {
@@ -49,12 +68,13 @@ t_bool	intersect_sphere(t_ray ray, t_sphere sphere, t_hit *hit)
 	discriminant = calc_discriminant(ray, sphere, &a, &b);
 	if (discriminant < 0)
 		return (FALSE);
-	t = (-b - sqrtf(discriminant)) / (2 * a);
-	if (t < 0)
+	if (!pick_root(a, b, discriminant, &t))
 		return (FALSE);
 	hit->t = t;
 	hit->point = ray_at(ray, t);
 	hit->normal = vec3_normalize(vec3_sub(hit->point, sphere.center));
+	if (vec3_dot(hit->normal, ray.dir) > 0)
+		hit->normal = vec3_negate(hit->normal);
 	hit->color = sphere.color;
 	return (TRUE);
 }
